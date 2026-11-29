@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Onboarding &amp; Authorisation | Job Seeker VIC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #e2e8f0;
+      --white: #ffffff;
+      --navy: #0f172a;
+      --navy-mid: #1e293b;
+      --text: #0f172a;
+      --muted: #475569;
+      --amber: #f59e0b;
+      --amber-tint: #fffbeb;
+      --amber-border: #fcd34d;
+      --sky-tint: #eff6ff;
+      --sky-border: #bfdbfe;
+      --blue: #1d4ed8;
+      --mint-tint: #ecfdf5;
+      --mint-border: #a7f3d0;
+      --green: #15803d;
+      --slate-tint: #f8fafc;
+      --slate-border: #cbd5e1;
+      --font-display: "Space Grotesk", system-ui, sans-serif;
+      --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(180deg, #cbd5e1 0%, var(--bg) 40%, #dbeafe 100%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Nav Bar */
+    .top-bar {
+      background: var(--navy);
+      color: #f8fafc;
+      padding: 10px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 2px solid var(--amber);
+    }
+
+    .top-bar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fde047;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      font-family: var(--font-display);
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 18px 16px 56px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: var(--white);
+      border-radius: 16px;
+      border-bottom: 4px solid var(--amber);
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde047;
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 5vw, 2.05rem);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    /* Tinted Cards */
+    .card {
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--slate-border);
+      background: var(--white);
+    }
+
+    .card-amber {
+      background: var(--amber-tint);
+      border-color: var(--amber-border);
+      border-top: 4px solid var(--amber);
+    }
+
+    .card-sky {
+      background: var(--sky-tint);
+      border-color: var(--sky-border);
+      border-top: 4px solid var(--blue);
+    }
+
+    .card-mint {
+      background: var(--mint-tint);
+      border-color: var(--mint-border);
+      border-top: 4px solid var(--green);
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--navy);
+      color: #fde047;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Spoken Script Box */
+    .script-box {
+      background: var(--white);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      border-radius: 12px;
+      padding: 14px 15px;
+      font-size: 0.9rem;
+      color: #1e293b;
+      margin-bottom: 14px;
+    }
+
+    .script-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #b45309;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .script-box p {
+      margin-bottom: 10px;
+    }
+
+    .script-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .script-box ol {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    .script-box li {
+      margin-bottom: 6px;
+    }
+
+    /* Track Selector Tabs */
+    .track-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .track-tab {
+      font-family: var(--font-display);
+      background: var(--white);
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .track-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fde047;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+    }
+
+    /* Dynamic Step 2 Checklist */
+    .track-panel {
+      display: none;
+    }
+
+    .track-panel.active {
+      display: block;
+    }
+
+    .checklist-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .check-item {
+      background: var(--white);
+      border: 1px solid var(--sky-border);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .check-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--navy);
+    }
+
+    .check-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Authorisation Form */
+    .form-section-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 16px 0 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--mint-border);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      margin-bottom: 11px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select {
+      width: 100%;
+      background: var(--white);
+      border: 1px solid #94a3b8;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+    }
+
+    .perm-box {
+      background: var(--white);
+      border: 1px solid var(--mint-border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .perm-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+    }
+
+    .perm-text {
+      font-size: 0.82rem;
+      color: #1e293b;
+      line-height: 1.45;
+    }
+
+    .perm-text strong {
+      color: var(--navy);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-primary, .btn-secondary, .btn-wa {
+      font-family: var(--font-display);
+      border: none;
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      display: block;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fde047;
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid #94a3b8;
+    }
+
+    .btn-wa {
+      background: var(--green);
+      color: var(--white);
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    .summary-output {
+      display: none;
+      margin-top: 14px;
+      background: var(--navy);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 14px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 520px) {
+      .track-tabs, .grid-2, .btn-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .top-bar, .track-tabs, .btn-row, .btn-wa {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-title">JOB SEEKER VIC • ONBOARDING</div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-btn">Home</a>
+        <a href="pricing.html" class="nav-btn">Pricing</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-tag">Intake &amp; Routing Guide</div>
+      <h1>Member Onboarding &amp; Authorisation</h1>
+      <p>
+        Walk through the Step 1 welcome script, pick the member's track to load their Step 2 process, and sign off on the Authorisation Form below.
+      </p>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="card card-amber">
+      <span class="step-badge">Step 1 • Welcome &amp; Routing</span>
+      <h2>Explain What We Do &amp; Identify Their Track</h2>
+      <p class="section-sub">Read or paraphrase this intro first so the member tells you which lane they need.</p>
+
+      <div class="script-box">
+        <span class="script-label">Spoken Script (Step 1)</span>
+        <p>
+          "Hey, welcome in—I'm Kelly, and I run <strong>Job Seeker VIC</strong>. Basically, I help people find jobs, start a new business, or become more independent in their personal and work life.
+        </p>
+        <p>Everything we do splits into three main areas depending on where you're at right now:</p>
+        <ol>
+          <li><strong>Job Readiness &amp; Employment</strong> — resumes, setting up job alerts, interview prep, and connecting with real opportunities.</li>
+          <li><strong>Small Business Setup</strong> — done-for-you starter setups for tradies, sole traders, and new businesses: a mobile-ready website, Google Business Profile, QR promo tools, and daily checklists.</li>
+          <li><strong>Volunteering &amp; Community Involvement</strong> — hands-on experience, practical routines, helping with local community projects or events, and building toward leadership roles.</li>
+        </ol>
+        <p>
+          <strong>Routing Question:</strong> Out of those three, what's the main thing you're wanting help with today—finding work, starting or setting up a business, or getting involved as a volunteer?"
+        </p>
+      </div>
+
+      <label class="field-label">Select Member Track (Switches Step 2 &amp; Form Automatically):</label>
+      <div class="track-tabs" role="tablist">
+        <button type="button" class="track-tab active" data-track="jobseeker">1. Job Seeker</button>
+        <button type="button" class="track-tab" data-track="business">2. Business Owner</button>
+        <button type="button" class="track-tab" data-track="volunteer">3. Volunteer</button>
+      </div>
+    </section>
+
+    <!-- STEP 2 (DYNAMIC BY TRACK) -->
+    <section class="card card-sky">
+      <span class="step-badge">Step 2 • Track-Specific Process</span>
+
+      <!-- Track A: Job Seeker -->
+      <div class="track-panel active" id="panel-jobseeker">
+        <h2>Job Seeker Onboarding Process</h2>
+        <p class="section-sub">Use this spoken guide and checklist when the member is looking for employment.</p>
+
+        <div class="script-box">
+          <span class="script-label">What You Say (Job Seeker)</span>
+          <p>
+            "Awesome—so we're focusing on getting you work-ready and in front of real jobs. First, we sign off on a quick intake form so I can keep your notes and help you apply or act as an agreed contact. Next, we look at the work you want, tighten up your resume, set up targeted job alerts, and lock in one solid step for this week."
+          </p>
+        </div>
+
+        <div class="checklist-stack">
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <div class="check-title">1. Complete Intake &amp; Permissions</div>
+              <div class="check-desc">Confirm contact preferences and whether they want application or referee support.</div>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <div class="check-title">2. Skills, Licences &amp; Availability Audit</div>
+              <div class="check-desc">Note work history, tickets/licences, transport, and preferred hours.</div>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <div class="check-title">3. Resume Update &amp; Job Alerts Setup</div>
+              <div class="check-desc">Build a clean, practical resume and activate local job alerts.</div>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <div class="check-title">4. Weekly Action Target &amp; Check-In</div>
+              <div class="check-desc">Agree on 1–3 applications or interview prep tasks before next check-in.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Track B: Business Owner -->
+      <div class="track-panel" id="panel-business">
+        <h2>Small Business Owner Setup Process</h2>
+        <p class="section-sub">Use this spoken guide and checklist for sole traders, tradies, and new operators.</p>
+
+        <div class="script-box">
+          <span class="script-label">What You Say (Business Owner)</span>
+          <p>
+            "Great—so you want your business looking legit and bringing in enquiries without wrestling with tech. I'll show you our live tradie and service sample sites, then we pick either the <strong>$750 Starter Pack</strong> or the <strong>$1,250 Full Launchpad Pack</strong>. Once we sign off on the scope and authorisation form, you send over your details and photos and I build your setup out."
+          </p>
+        </div>
+
+        <div class="checklist-stack">
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <div class="check-title">1. Demo Walkthrough &amp; Package Selection</div>
+              <div class="check-desc">Review live demos and confirm $750 Starter Pack or $1,250 Full Launchpad Pack.</div>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <div class="check-title">2. Scope &amp; Authorisation Sign-Off</div>
+              <div class="check-desc">Confirm agreed deliverables, pricing, and communication channel below.</div>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <div class="check-title">3. Collect Business Assets &amp; 4 Photos</div>
+              <div class="check-desc">Gather business name, ABN, WhatsApp/phone, service list, suburbs, and 4 work photos.</div>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <div class="check-title">4. Build, Test &amp; Handover Checklist</div>
+              <div class="check-desc">Launch site, Google Business Profile, QR code assets, and daily SOP checklist.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Track C: Volunteer -->
+      <div class="track-panel" id="panel-volunteer">
+        <h2>Volunteer Onboarding Process</h2>
+        <p class="section-sub">Use this spoken guide and checklist when someone wants to volunteer or build routine.</p>
+
+        <div class="script-box">
+          <span class="script-label">What You Say (Volunteer)</span>
+          <p>
+            "Love that—volunteering is a great way to build routine, pick up real-world skills, and be part of something practical. First, we look at what you enjoy doing and how many hours a week feel comfortable. Then we fill out the quick authorisation form with your emergency contact, match you to one clear role with a checklist, and check in after two weeks."
+          </p>
+        </div>
+
+        <div class="checklist-stack">
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <div class="check-title">1. Interests &amp; Realistic Hours Check</div>
+              <div class="check-desc">Identify strengths (admin, events, hospitality prep, digital) and comfortable weekly hours.</div>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <div class="check-title">2. Emergency Contact &amp; Boundaries Form</div>
+              <div class="check-desc">Record emergency contact details and explain safety and conduct expectations.</div>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <div class="check-title">3. Role Match &amp; Shift Checklist</div>
+              <div class="check-desc">Assign one clear task area with a step-by-step checklist so nothing feels confusing.</div>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <div class="check-title">4. 2-Week Settling-In Check-In</div>
+              <div class="check-desc">Review how the role feels and discuss learning programs or expanded duties if desired.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: AUTHORISATION & CONFIRMATION FORM -->
+    <section class="card card-mint">
+      <span class="step-badge">Step 3 • Authorisation &amp; Confirmation</span>
+      <h2>Member Authorisation &amp; Confirmation Form</h2>
+      <p class="section-sub">Walk through each section aloud, tick the permissions that apply, and generate a clean record.</p>
+
+      <div class="script-box">
+        <span class="script-label">What You Say (Walking Through the Form)</span>
+        <p>
+          "Before we kick off, let's run through this quick form together: Section 1 is your contact details, Section 2 confirms the track we just picked, Section 3 lets you tick only the permissions that fit what you're asking me to help with, and Section 4 confirms we've explained how Job Seeker VIC works and that no paid setup starts without your clear agreement."
+        </p>
+      </div>
+
+      <form id="authForm">
+        <div class="form-section-title">1. Member Details</div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="fullName">Full Name *</label>
+            <input id="fullName" type="text" placeholder="Full legal name" required />
+          </div>
+          <div class="field">
+            <label class="field-label" for="prefName">Preferred Name</label>
+            <input id="prefName" type="text" placeholder="What should we call you?" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="mobile">Mobile / WhatsApp *</label>
+            <input id="mobile" type="tel" placeholder="e.g. 0400 000 000" required />
+          </div>
+          <div class="field">
+            <label class="field-label" for="email">Email Address</label>
+            <input id="email" type="email" placeholder="name@example.com" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="suburb">Suburb / Area</label>
+            <input id="suburb" type="text" placeholder="e.g. Ascot Vale" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="emergency">Emergency Contact (Name &amp; Phone)</label>
+            <input id="emergency" type="text" placeholder="Recommended for volunteers" />
+          </div>
+        </div>
+
+        <div class="form-section-title">2. Selected Track &amp; Package (If Applicable)</div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="trackSelect">Primary Track</label>
+            <select id="trackSelect">
+              <option value="Job Seeker (Employment Readiness)">Job Seeker (Employment Readiness)</option>
+              <option value="Small Business Owner (Setup)">Small Business Owner (Setup)</option>
+              <option value="Volunteer (Community &amp; Operations)">Volunteer (Community &amp; Operations)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="packageSelect">Service / Package Scope</label>
+            <select id="packageSelect">
+              <option value="Community / Job Seeker / Volunteer Support">Community / Job Seeker / Volunteer Support</option>
+              <option value="$750 Starter Pack (Small Business)">$750 Starter Pack (Small Business)</option>
+              <option value="$1,250 Full Launchpad Pack (Small Business)">$1,250 Full Launchpad Pack (Small Business)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-section-title">3. Member Authorisations (Tick All That Apply)</div>
+        <label class="perm-box">
+          <input type="checkbox" id="permRecords" checked />
+          <div class="perm-text">
+            <strong>Intake &amp; Support Records</strong>
+            I authorise Job Seeker VIC to record and keep my contact details, goals, and session notes to deliver the support or setup services I request.
+          </div>
+        </label>
+
+        <label class="perm-box">
+          <input type="checkbox" id="permComms" checked />
+          <div class="perm-text">
+            <strong>Communication &amp; Follow-Ups</strong>
+            I agree to be contacted via phone, SMS, WhatsApp, or email regarding appointments, checklists, and progress check-ins.
+          </div>
+        </label>
+
+        <label class="perm-box">
+          <input type="checkbox" id="permReferrals" />
+          <div class="perm-text">
+            <strong>Referrals &amp; External Connections (Optional)</strong>
+            Where I ask for help connecting with employers, job services, or business tools, I authorise Job Seeker VIC to share relevant details I approve.
+          </div>
+        </label>
+
+        <label class="perm-box">
+          <input type="checkbox" id="permAdmin" />
+          <div class="perm-text">
+            <strong>Admin / Referee / Setup Assistance (Optional)</strong>
+            Where I explicitly ask Job Seeker VIC to assist with forms, business profiles, or act as an agreed contact/referee, I confirm my provided details are accurate.
+          </div>
+        </label>
+
+        <div class="form-section-title">4. Confirmation &amp; Sign-Off</div>
+        <label class="perm-box">
+          <input type="checkbox" id="confirmAll" required />
+          <div class="perm-text">
+            <strong>Member Confirmation</strong>
+            I confirm that Job Seeker VIC has explained how the program works, that no paid setup work begins without my clear prior agreement, and that I can update my preferences anytime.
+          </div>
+        </label>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="memberSig">Member Typed Signature *</label>
+            <input id="memberSig" type="text" placeholder="Type full name to confirm" required />
+          </div>
+          <div class="field">
+            <label class="field-label" for="signDate">Date *</label>
+            <input id="signDate" type="date" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="coordSig">Coordinator Name &amp; Sign-Off</label>
+          <input id="coordSig" type="text" value="Kelly-Ann Cassidy — Job Seeker VIC" />
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-primary">Generate Signed Record</button>
+          <button type="button" class="btn-secondary" onclick="window.print()">Print / Save PDF</button>
+        </div>
+
+        <a id="waSendBtn" href="https://wa.me/61434195228?text=Hi%20Kelly%2C%20I%20just%20completed%20my%20Job%20Seeker%20VIC%20onboarding%20form." class="btn-wa">
+          Send Confirmation via WhatsApp
+        </a>
+
+        <pre class="summary-output" id="summaryOutput"></pre>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.track-tab');
+      const panels = {
+        jobseeker: document.getElementById('panel-jobseeker'),
+        business: document.getElementById('panel-business'),
+        volunteer: document.getElementById('panel-volunteer')
+      };
+      const trackSelect = document.getElementById('trackSelect');
+      const packageSelect = document.getElementById('packageSelect');
+      const signDate = document.getElementById('signDate');
+
+      // Set today's date automatically
+      signDate.value = new Date().toISOString().split('T')[0];
+
+      function activateTrack(trackKey) {
+        tabs.forEach(t => t.classList.toggle('active', t.dataset.track === trackKey));
+        Object.keys(panels).forEach(k => panels[k].classList.toggle('active', k === trackKey));
+
+        if (trackKey === 'jobseeker') {
+          trackSelect.selectedIndex = 0;
+          packageSelect.selectedIndex = 0;
+        } else if (trackKey === 'business') {
+          trackSelect.selectedIndex = 1;
+          packageSelect.selectedIndex = 1;
+        } else if (trackKey === 'volunteer') {
+          trackSelect.selectedIndex = 2;
+          packageSelect.selectedIndex = 0;
+        }
+      }
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => activateTrack(tab.dataset.track));
+      });
+
+      const form = document.getElementById('authForm');
+      const output = document.getElementById('summaryOutput');
+      const waBtn = document.getElementById('waSendBtn');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const perms = [
+          document.getElementById('permRecords').checked ? '[YES] Intake & Support Records' : '[NO] Intake & Support Records',
+          document.getElementById('permComms').checked ? '[YES] Communication & Follow-Ups' : '[NO] Communication & Follow-Ups',
+          document.getElementById('permReferrals').checked ? '[YES] Referrals & External Connections' : '[NO] Referrals & External Connections',
+          document.getElementById('permAdmin').checked ? '[YES] Admin / Referee / Setup Assistance' : '[NO] Admin / Referee / Setup Assistance'
+        ].join('\n');
+
+        const recordText =
+`JOB SEEKER VIC — ONBOARDING & AUTHORISATION RECORD
+--------------------------------------------------
+Date: ${signDate.value}
+Full Name: ${document.getElementById('fullName').value}
+Preferred Name: ${document.getElementById('prefName').value || 'N/A'}
+Mobile/WhatsApp: ${document.getElementById('mobile').value}
+Email: ${document.getElementById('email').value || 'N/A'}
+Suburb: ${document.getElementById('suburb').value || 'N/A'}
+Emergency Contact: ${document.getElementById('emergency').value || 'N/A'}
+
+Track: ${trackSelect.value}
+Scope/Package: ${packageSelect.value}
+
+Authorisations:
+${perms}
+
+Member Signature: ${document.getElementById('memberSig').value}
+Coordinator: ${document.getElementById('coordSig').value}`;
+
+        output.textContent = recordText;
+        output.style.display = 'block';
+
+        const encoded = encodeURIComponent(recordText);
+        waBtn.href = `https://wa.me/61434195228?text=${encoded}`;
+
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(recordText).catch(() => {});
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

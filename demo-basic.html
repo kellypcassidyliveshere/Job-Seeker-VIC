@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Demo: Basic Tradie | SparkLine VIC Electrical</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --header-black: #0c0e12;
+      --header-gold: #facc15;
+      --header-silver: #cbd5e1;
+
+      --pine-ink: #093b42;
+      --magenta-cta: #e11d74;
+      --sunny-yellow: #fef08a;
+      --cream-footer: #fffef0;
+      --white: #ffffff;
+      --soft-surface: #f8fafc;
+      --ink: #111827;
+      --muted: #4b5563;
+      --border: #e2e8f0;
+      --font-main: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-main);
+      background: #090b0e;
+      color: var(--ink);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .mobile-shell {
+      max-width: 440px;
+      margin: 0 auto;
+      background: var(--white);
+      min-height: 100vh;
+      box-shadow: 0 14px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Sticky Demo Bar */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-black);
+      color: var(--header-gold);
+      border-bottom: 2px solid var(--header-gold);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .demo-label-left {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.22;
+    }
+
+    .demo-title-main {
+      color: var(--header-gold);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .demo-title-sub {
+      color: var(--header-silver);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .header-btn-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .top-pill-btn {
+      background: rgba(203, 213, 225, 0.12);
+      color: var(--header-silver);
+      border: 1px solid var(--header-silver);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .top-pill-btn:hover {
+      background: var(--header-gold);
+      color: var(--header-black);
+      border-color: var(--header-gold);
+    }
+
+    /* Brand Bar */
+    .brand-bar {
+      background: var(--white);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-mark {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--pine-ink);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark span {
+      color: var(--magenta-cta);
+    }
+
+    .brand-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* 1. Editorial Hero with electrician.jpg behind titles */
+    .hero-banner {
+      position: relative;
+      background-color: var(--pine-ink);
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(9, 59, 66, 0.84) 0%,
+          rgba(9, 59, 66, 0.76) 55%,
+          rgba(9, 59, 66, 0.90) 100%
+        ),
+        url("electrician.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: var(--white);
+      padding: 32px 18px 34px;
+      overflow: hidden;
+    }
+
+    .hero-kicker {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--sunny-yellow);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      margin-bottom: 10px;
+    }
+
+    .hero-title .accent-line {
+      color: #f472b6;
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: 0.9rem;
+      color: #f1f5f9;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+      margin-bottom: 20px;
+      max-width: 34ch;
+    }
+
+    .hero-cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .btn-primary-pill {
+      display: inline-block;
+      background: var(--magenta-cta);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 12px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-outline-pill {
+      display: inline-block;
+      background: rgba(9, 59, 66, 0.55);
+      backdrop-filter: blur(4px);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+    }
+
+    /* 2. Stacked Trust / Feature Strip */
+    .trust-strip {
+      background: var(--white);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+    }
+
+    .trust-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--pine-ink);
+    }
+
+    /* 3. Interactive Pricing Guide Lines */
+    .pricing-section {
+      background: var(--white);
+      padding: 24px 14px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0f766e;
+      margin-bottom: 6px;
+    }
+
+    .section-heading {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--pine-ink);
+      margin-bottom: 14px;
+    }
+
+    .guide-line-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--soft-surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--pine-ink);
+      border-radius: 14px;
+      padding: 14px 15px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .guide-line-btn.selected,
+    .guide-line-btn:hover {
+      background: #f0fdf4;
+      border-color: #0f766e;
+    }
+
+    .guide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .guide-service {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--pine-ink);
+    }
+
+    .guide-rate {
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: var(--sunny-yellow);
+      color: var(--pine-ink);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .guide-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .guide-note {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0f766e;
+    }
+
+    /* 4. Suburb Checker */
+    .checker-section {
+      background: var(--soft-surface);
+      padding: 24px 14px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .checker-box {
+      background: var(--white);
+      border: 1.5px solid var(--pine-ink);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .checker-box h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--pine-ink);
+      margin-bottom: 8px;
+    }
+
+    .checker-box p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .checker-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .checker-input {
+      flex: 1;
+      background: var(--soft-surface);
+      color: var(--ink);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .checker-btn {
+      background: var(--pine-ink);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 11px 15px;
+      font-family: var(--font-main);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .checker-status {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f766e;
+    }
+
+    /* 5. Simple Direct Contact Card */
+    .contact-section {
+      background: var(--white);
+      padding: 24px 14px;
+    }
+
+    .contact-card {
+      background: var(--sunny-yellow);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .contact-card h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--pine-ink);
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      font-size: 0.85rem;
+      color: #1e293b;
+      margin-bottom: 14px;
+    }
+
+    .contact-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn-dark-action {
+      display: block;
+      width: 100%;
+      background: var(--pine-ink);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 12px 16px;
+      border-radius: 10px;
+    }
+
+    .btn-light-action {
+      display: block;
+      width: 100%;
+      background: var(--white);
+      color: var(--pine-ink);
+      border: 1.5px solid var(--pine-ink);
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 11px 16px;
+      border-radius: 10px;
+    }
+
+    /* 6. Cream Footer: Centred Business Name, ABN, Suburb & State + BACK Button Below on Left */
+    .tradie-footer {
+      background: var(--cream-footer);
+      border-top: 2px solid var(--sunny-yellow);
+      padding: 22px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-info-centre {
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      line-height: 1.35;
+    }
+
+    .footer-biz-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--pine-ink);
+    }
+
+    .footer-biz-abn {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .footer-biz-loc {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .footer-back-left {
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .footer-back-btn {
+      background: var(--white);
+      color: var(--pine-ink);
+      border: 1.5px solid var(--pine-ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .footer-back-btn:hover {
+      background: var(--pine-ink);
+      color: var(--white);
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="sticky-header">
+      <div class="demo-label-left">
+        <span class="demo-title-main">Live Demo: Basic</span>
+        <span class="demo-title-sub">by Job Seeker VIC</span>
+      </div>
+      <div class="header-btn-stack">
+        <a href="index.html" class="top-pill-btn">HOME</a>
+        <a href="pricing.html" class="top-pill-btn">PRICING</a>
+      </div>
+    </header>
+
+    <div class="brand-bar">
+      <div class="brand-mark">SparkLine <span>VIC</span></div>
+      <div class="brand-tag">Basic tradie demo</div>
+    </div>
+
+    <!-- 1. Editorial Hero with electrician.jpg behind titles -->
+    <section class="hero-banner">
+      <div class="hero-kicker">Licensed local tradies you can book fast</div>
+      <h1 class="hero-title">
+        Upfront work.
+        <span class="accent-line">Sorted fast.</span>
+      </h1>
+      <p class="hero-sub">
+        Clear guide price ranges and local suburb coverage for standard trade &amp; property work.
+      </p>
+      <div class="hero-cta-stack">
+        <a href="#direct-contact" class="btn-primary-pill">Get a quote -&gt;</a>
+        <a href="tel:0400000000" class="btn-outline-pill">Call us now -&gt;</a>
+      </div>
+    </section>
+
+    <!-- 2. Trust Strip -->
+    <section class="trust-strip">
+      <div class="trust-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" aria-hidden="true">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        <div class="trust-label">Australian owned &amp; local crew</div>
+      </div>
+      <div class="trust-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <div class="trust-label">Licensed, insured &amp; compliance ready</div>
+      </div>
+      <div class="trust-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" aria-hidden="true">
+          <path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16v12h-3" />
+          <circle cx="7" cy="17" r="2" />
+          <circle cx="15" cy="17" r="2" />
+        </svg>
+        <div class="trust-label">Fast local callouts &amp; clear guide pricing</div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Pricing Guide Lines -->
+    <section class="pricing-section">
+      <div class="section-eyebrow">Transparent guide rates</div>
+      <h2 class="section-heading">Tradie Services &amp; Guide Quotes</h2>
+
+      <button type="button" class="guide-line-btn selected" data-label="Switchboard & RCD Upgrade ($680 – $1,150)">
+        <div class="guide-top">
+          <span class="guide-service">Switchboard &amp; RCD Upgrade</span>
+          <span class="guide-rate">$680 – $1,150</span>
+        </div>
+        <div class="guide-desc">Safety switch upgrade, circuit labelling, and compliance testing.</div>
+        <span class="guide-note">Selected guide line</span>
+      </button>
+
+      <button type="button" class="guide-line-btn" data-label="LED Downlights or Powerpoints ($180 – $320)">
+        <div class="guide-top">
+          <span class="guide-service">LED Downlights or Powerpoints</span>
+          <span class="guide-rate">$180 – $320</span>
+        </div>
+        <div class="guide-desc">Supply and fit up to 4 LED downlights or 2 double powerpoints.</div>
+        <span class="guide-note">Tap to highlight</span>
+      </button>
+
+      <button type="button" class="guide-line-btn" data-label="Fault Finding & Repairs ($140 – $260)">
+        <div class="guide-top">
+          <span class="guide-service">Fault Finding &amp; Repairs</span>
+          <span class="guide-rate">$140 – $260</span>
+        </div>
+        <div class="guide-desc">Diagnose tripped circuits, dead outlets, or flickering fittings.</div>
+        <span class="guide-note">Tap to highlight</span>
+      </button>
+    </section>
+
+    <!-- 4. Suburb Checker -->
+    <section class="checker-section">
+      <div class="checker-box">
+        <h2>Check your service suburb</h2>
+        <p>Enter a suburb or postcode to check local tradie availability.</p>
+        <div class="checker-form">
+          <input id="suburbInput" class="checker-input" type="text" value="Ascot Vale, 3032" placeholder="Suburb or postcode" />
+          <button type="button" id="checkSuburbBtn" class="checker-btn">Search</button>
+        </div>
+        <div id="suburbResult" class="checker-status">Covered: Local tradie coverage active in Ascot Vale, 3032.</div>
+      </div>
+    </section>
+
+    <!-- 5. Simple Direct Contact Card -->
+    <section id="direct-contact" class="contact-section">
+      <div class="contact-card">
+        <h2>Ready to Book a Quote?</h2>
+        <p id="selectedGuideText">Selected: Switchboard &amp; RCD Upgrade ($680 – $1,150). Call or email for a standard quote on this basic layout.</p>
+        <div class="contact-btn-stack">
+          <a href="tel:0400000000" class="btn-dark-action">CALL US NOW</a>
+          <a href="mailto:quotes@example.com.au" class="btn-light-action">EMAIL FOR QUOTE</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Cream Footer: Centred Business Name, ABN, Suburb & State + BACK Button Below on Left -->
+    <footer class="tradie-footer">
+      <div class="footer-info-centre">
+        <div class="footer-biz-name">SparkLine VIC Electrical</div>
+        <div class="footer-biz-abn">ABN: 00 000 000 000</div>
+        <div class="footer-biz-loc">Ascot Vale, VIC</div>
+      </div>
+      <div class="footer-back-left">
+        <button type="business-setup.html" class="footer-back-btn" onclick="history.back()">&lt;- BACK</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const checkBtn = document.getElementById('checkSuburbBtn');
+      const suburbInput = document.getElementById('suburbInput');
+      const suburbResult = document.getElementById('suburbResult');
+      const selectedGuideText = document.getElementById('selectedGuideText');
+
+      checkBtn.addEventListener('click', function () {
+        const val = suburbInput.value.trim() || 'Ascot Vale, 3032';
+        suburbResult.textContent = `Covered: Local tradie coverage active in ${val}.`; });  document.querySelectorAll('.guide-line-btn').forEach(function (btn) { btn.addEventListener('click', function () { document.querySelectorAll('.guide-line-btn').forEach(b => { b.classList.remove('selected'); b.querySelector('.guide-note').textContent = 'Tap to highlight'; }); btn.classList.add('selected'); btn.querySelector('.guide-note').textContent = 'Selected guide line'; selectedGuideText.textContent = `Selected: ${btn.getAttribute('data-label')}. Call or email for a standard quote on this basic layout.`;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

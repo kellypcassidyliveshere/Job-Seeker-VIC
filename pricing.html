@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Packages &amp; Pricing | Job Seeker VIC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111315;
+      --card: #1a1d21;
+      --card-featured: #1d222a;
+      --border: #2c3138;
+      --gold: #facc15;
+      --gold-dim: rgba(250, 204, 21, 0.45);
+      --royal: #1d4ed8;
+      --royal-hover: #2563eb;
+      --royal-border: #3b82f6;
+      --text: #f3f4f6;
+      --muted: #cbd5e1;
+      --font-main: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+
+    header {
+      text-align: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .brand-logo {
+      font-family: var(--font-main);
+      font-size: clamp(2.1rem, 7vw, 2.75rem);
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      display: inline-block;
+      padding-bottom: 10px;
+      position: relative;
+      line-height: 1.1;
+    }
+
+    .brand-logo::after {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
+    }
+
+    .pill-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .pill-link {
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #16181b;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 18px;
+      transition: all 0.15s ease;
+    }
+
+    .pill-link:hover {
+      border-color: var(--gold-dim);
+    }
+
+    .pill-link.active {
+      color: var(--gold);
+      border-color: var(--gold);
+      background: rgba(250, 204, 21, 0.08);
+    }
+
+    .kicker {
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: var(--font-main);
+      font-size: clamp(1.6rem, 5.5vw, 2.05rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      font-family: var(--font-main);
+      font-size: 0.96rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .pkg-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 20px;
+    }
+
+    .pkg-card.featured {
+      background: var(--card-featured);
+      border-color: var(--gold);
+    }
+
+    .pkg-tag {
+      display: inline-block;
+      font-family: var(--font-main);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px solid var(--gold-dim);
+      border-radius: 6px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+    }
+
+    .pkg-title {
+      font-family: var(--font-main);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .pkg-price {
+      font-family: var(--font-main);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .pkg-desc {
+      font-family: var(--font-main);
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .pkg-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .pkg-list li {
+      position: relative;
+      padding-left: 18px;
+      font-family: var(--font-main);
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+
+    .pkg-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold);
+      font-size: 0.85rem;
+    }
+
+    .pkg-list strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-main);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--royal);
+      border: 1px solid var(--royal-border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.28);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--royal-hover);
+      transform: translateY(-1px);
+    }
+
+    .home-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--card);
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-top: 8px;
+      margin-bottom: 24px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .home-btn:hover {
+      background: #22262c;
+      border-color: var(--gold);
+    }
+
+    footer {
+      text-align: center;
+      font-family: var(--font-main);
+      font-size: 0.8rem;
+      color: #9ca3af;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header>
+      <a href="index.html" class="brand-logo">JOB SEEKER VIC</a>
+    </header>
+
+    <nav class="pill-nav" aria-label="Primary Navigation">
+      <a href="index.html" class="pill-link">Home</a>
+      <a href="business-setup.html" class="pill-link">Business Setup</a>
+      <a href="workforce-support.html" class="pill-link">Workforce</a>
+      <a href="cyber-lounge.html" class="pill-link">Cyber Lounge</a>
+    </nav>
+
+    <main>
+      <div class="kicker">Commercial Setup Packages</div>
+      <h1>Simple, Upfront Setup Options</h1>
+      <p class="lead">
+        Pick the setup tier that matches where your business is at right now—no jargon, just practical tools so customers can find and contact you.
+      </p>
+
+      <section class="pkg-card" aria-label="Starter Pack">
+        <div class="pkg-tag">Essential Start</div>
+        <div class="pkg-title">Starter Pack</div>
+        <div class="pkg-price">$750</div>
+        <p class="pkg-desc">
+          Ideal for sole traders and new operators getting their core online presence and daily checklist off the ground.
+        </p>
+        <ul class="pkg-list">
+          <li><strong>Single-Page Website:</strong> Clean mobile-first page showing your services, suburbs, and direct call/WhatsApp contact.</li>
+          <li><strong>Google Business Profile:</strong> Setup and local visibility groundwork so nearby customers can find you.</li>
+          <li><strong>QR Code Setup:</strong> Ready-to-use QR code for quick customer enquiries or links.</li>
+          <li><strong>SOP Checklist:</strong> Practical starter checklist to keep daily tasks consistent.</li>
+        </ul>
+        <a href="demo-tradie.html" class="cta-btn">Live DEMO →</a>
+      </section>
+
+      <section class="pkg-card featured" aria-label="Full Launchpad Pack">
+        <div class="pkg-tag">Complete Setup</div>
+        <div class="pkg-title">Full Launchpad Pack</div>
+        <div class="pkg-price">$1,250</div>
+        <p class="pkg-desc">
+          Built for tradies and service businesses wanting a fuller web structure, promo pack, complete SOPs, and walkthrough handover.
+        </p>
+        <ul class="pkg-list">
+          <li><strong>Multi-Section Website:</strong> Expanded mobile-first layout with clear service breakdowns and enquiry paths.</li>
+          <li><strong>Local Optimization:</strong> Deeper Google Business Profile and local search setup to stand out locally.</li>
+          <li><strong>3-Piece QR Pack:</strong> Three tailored QR touchpoints for promos, price lists/menus, or review collection.</li>
+          <li><strong>Complete SOPs &amp; Handover:</strong> Full daily operating checklists plus a guided handover so you know how to run everything.</li>
+        </ul>
+        <a href="demo-services.html" class="cta-btn">Live DEMO →</a>
+      </section>
+
+      <a href="index.html" class="home-btn">HOME</a>
+    </main>
+
+    <footer>
+      Job Seeker VIC &bull; ABN: 46 262 068 489 &bull; Melbourne, VIC
+    </footer>
+  </div>
+
+</body>
+</html>

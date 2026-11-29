@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Demo: Full by Job Seeker VIC | CrispCare Property &amp; Cleaning VIC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --header-black: #0c0e12;
+      --header-gold: #facc15;
+      --header-silver: #cbd5e1;
+
+      --dark-bg: #141821;
+      --dark-surface: #1f2533;
+      --amber: #f59e0b;
+      --amber-light: #fde68a;
+
+      --light-canvas: #f8fafc;
+      --soft-tint: #eef2f7;
+      --brand-slate: #0f172a;
+      --brand-accent: #0d9488;
+      --brand-accent-soft: #ccfbf1;
+
+      --emerald-btn: #15803d;
+      --ink: #111827;
+      --muted: #4b5563;
+      --border: #dbe2ea;
+      --font-main: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-main);
+      background: #090b0e;
+      color: var(--ink);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .mobile-shell {
+      max-width: 440px;
+      margin: 0 auto;
+      background: var(--light-canvas);
+      min-height: 100vh;
+      box-shadow: 0 14px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Sticky Header: Black, Gold & Silver, two-line label left, stacked buttons right */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-black);
+      color: var(--header-gold);
+      border-bottom: 2px solid var(--header-silver);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .demo-label-left {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.22;
+    }
+
+    .demo-title-main {
+      color: var(--header-gold);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .demo-title-sub {
+      color: var(--header-silver);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .header-btn-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .top-pill-btn {
+      background: rgba(203, 213, 225, 0.12);
+      color: var(--header-silver);
+      border: 1px solid var(--header-silver);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .top-pill-btn:hover {
+      background: var(--header-gold);
+      color: var(--header-black);
+      border-color: var(--header-gold);
+    }
+
+    /* 1. Hero */
+    .hero-slate {
+      background: var(--dark-bg);
+      padding: 20px 18px 24px;
+      color: #ffffff;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wordmark {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--amber);
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .hero-title {
+      font-size: 1.95rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-quote-pill {
+      display: block;
+      width: 100%;
+      background: var(--amber);
+      color: #111827;
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: 0.02em;
+      text-align: center;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-call-pill {
+      display: block;
+      width: 100%;
+      background: transparent;
+      color: var(--amber-light);
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: 0.02em;
+      text-align: center;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--amber);
+    }
+
+    .grid-2x2-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .tile-card {
+      background: var(--dark-surface);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 18px 12px;
+      text-align: center;
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tile-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.22;
+      color: #f8fafc;
+    }
+
+    .center-badge {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #111827;
+      font-size: 0.8rem;
+      font-weight: 800;
+      line-height: 1.05;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      z-index: 3;
+    }
+
+    /* 2. Interactive Pricing Guide Lines (with services-team.jpg inside container above guide) */
+    .pricing-guide-section {
+      background: var(--light-canvas);
+      padding: 20px 14px 24px;
+      border-top: 2px solid var(--border);
+    }
+
+    .team-photo-box {
+      margin-bottom: 16px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .team-photo-box img {
+      display: block;
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+    }
+
+    .pricing-guide-section h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--brand-slate);
+      margin-bottom: 6px;
+    }
+
+    .pricing-guide-section p.guide-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .guide-line-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--brand-accent);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .guide-line-btn:hover,
+    .guide-line-btn.selected {
+      border-color: var(--brand-accent);
+      background: #f0fdfa;
+    }
+
+    .guide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .guide-service {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--brand-slate);
+    }
+
+    .guide-rate {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0f766e;
+      background: var(--brand-accent-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .guide-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .guide-action-hint {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--brand-accent);
+    }
+
+    /* 3. 4 Image Placeholders Under Interactive Pricing Guide */
+    .photo-slots-section {
+      background: var(--soft-tint);
+      padding: 22px 14px 24px;
+      border-top: 2px solid var(--border);
+    }
+
+    .photo-slots-section h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--brand-slate);
+      margin-bottom: 6px;
+    }
+
+    .photo-slots-sub {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .photo-slots-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .photo-slot-card {
+      background: #ffffff;
+      border: 2px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .photo-slot-card:hover {
+      background: #f8fafc;
+      border-color: var(--brand-accent);
+      border-style: solid;
+    }
+
+    .photo-slot-box {
+      height: 82px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: var(--brand-slate);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .photo-slot-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .photo-slot-example {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    /* 4. Suburb Checker */
+    .checker-section-wrap {
+      background: var(--dark-bg);
+      padding: 24px 14px;
+      color: #ffffff;
+    }
+
+    .checker-card {
+      background: var(--dark-surface);
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 22px 16px;
+      text-align: center;
+    }
+
+    .checker-card h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .checker-card h2 span {
+      color: var(--amber);
+    }
+
+    .checker-card p {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .checker-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .checker-input {
+      flex: 1;
+      background: #ffffff;
+      color: var(--ink);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .checker-btn {
+      background: var(--amber);
+      color: #111827;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .checker-status {
+      font-size: 0.8rem;
+      color: var(--amber-light);
+      min-height: 20px;
+      margin-top: 6px;
+      font-weight: 700;
+    }
+
+    /* 5. Swiping Promo Codes Carousel */
+    .carousel-section {
+      background: var(--soft-tint);
+      padding: 22px 0 22px;
+      border-top: 2px solid var(--border);
+    }
+
+    .carousel-label {
+      padding: 0 16px 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand-slate);
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 0 16px 8px;
+      scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .promo-slide {
+      flex: 0 0 80%;
+      scroll-snap-align: start;
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .promo-banner {
+      background: var(--brand-accent-soft);
+      color: #0f766e;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 11px 10px;
+    }
+
+    .promo-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .promo-code-chip {
+      display: inline-block;
+      background: #f1f5f9;
+      border: 1px dashed #64748b;
+      color: var(--brand-slate);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .promo-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.22;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .promo-copy {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .promo-pill-btn {
+      display: inline-block;
+      background: var(--brand-slate);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 999px;
+      align-self: flex-start;
+      cursor: pointer;
+      border: none;
+    }
+
+    /* 6. Final Section A: Instant Quote & WhatsApp Dispatch Form */
+    .quote-section-wrap {
+      background: var(--light-canvas);
+      padding: 24px 14px 24px;
+      border-top: 2px solid var(--border);
+    }
+
+    .quote-section {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 20px 16px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .quote-section h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--brand-slate);
+      margin-bottom: 6px;
+    }
+
+    .quote-section p.quote-intro {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .form-field {
+      margin-bottom: 12px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      background: #f9fafb;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .form-field textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .quote-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-wa-submit {
+      width: 100%;
+      background: var(--emerald-btn);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-call-secondary {
+      display: block;
+      width: 100%;
+      background: var(--brand-slate);
+      color: var(--header-gold);
+      text-align: center;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    /* 7. Final Section B: Service Website FAQs */
+    .faq-section {
+      background: var(--dark-bg);
+      padding: 24px 14px;
+      color: #ffffff;
+    }
+
+    .faq-section h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--header-gold);
+      margin-bottom: 12px;
+    }
+
+    details.faq-item {
+      background: var(--dark-surface);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+    }
+
+    details.faq-item summary {
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      list-style: none;
+      color: #f8fafc;
+    }
+
+    details.faq-item p {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    /* 8. Footer: Business Name, ABN, Suburb & State */
+    .site-footer {
+      background: #090b0f;
+      border-top: 2px solid var(--header-silver);
+      padding: 20px 16px 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-business-name {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--header-gold);
+    }
+
+    .footer-abn {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--header-silver);
+    }
+
+    .footer-location {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+.footer-back-row {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 10px;
+}
+
+.footer-back-btn {
+  background: transparent;
+  color: var(--header-gold, #facc15);
+  border: 1.5px solid var(--header-gold, #facc15);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.footer-back-btn:hover {
+  background: var(--header-gold, #facc15);
+  color: #090b0f;
+}
+
+
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="sticky-header">
+      <div class="demo-label-left">
+        <span class="demo-title-main">Live Demo: Full</span>
+        <span class="demo-title-sub">by Job Seeker VIC</span>
+      </div>
+      <div class="header-btn-stack">
+        <a href="index.html" class="top-pill-btn">HOME</a>
+        <a href="pricing.html" class="top-pill-btn">PRICING</a>
+      </div>
+    </header>
+
+    <!-- 1. Hero -->
+    <section class="hero-slate">
+      <div class="brand-row">
+        <span class="brand-wordmark">CrispCare VIC</span>
+        <span class="brand-sub">local service business demo</span>
+      </div>
+
+      <h1 class="hero-title">Reliable local cleaning &amp; property care booked fast.</h1>
+
+      <div class="cta-stack">
+        <a href="#quote-form-section" class="btn-quote-pill">GET A QUOTE</a>
+        <a href="tel:+61434195228" class="btn-call-pill">CALL US NOW</a>
+      </div>
+
+      <div class="grid-2x2-wrap">
+        <div class="center-badge">and<br />more!</div>
+
+        <div class="tile-card">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+          </svg>
+          <div class="tile-label">End-of-lease &amp;<br />home cleans</div>
+        </div>
+
+        <div class="tile-card">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" aria-hidden="true">
+            <rect x="5" y="2" width="14" height="20" rx="2" />
+            <path d="M12 18h.01" />
+          </svg>
+          <div class="tile-label">Instant WhatsApp<br />quote dispatch</div>
+        </div>
+
+        <div class="tile-card">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          <div class="tile-label">Insured local<br />crew &amp; checklists</div>
+        </div>
+
+        <div class="tile-card">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <div class="tile-label">Interactive price<br />guides &amp; promos</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Pricing Guide Lines (with services-team.jpg inside container above guide) -->
+    <section class="pricing-guide-section">
+      <div class="team-photo-box">
+        <img src="service-team.jpg" alt="CrispCare local cleaning and property care team" />
+      </div>
+
+      <h2>Interactive Pricing Guide Lines</h2>
+      <p class="guide-sub">Tap any service line below to load that guide price into the enquiry form and jump straight to WhatsApp dispatch.</p>
+
+      <button type="button" class="guide-line-btn selected" data-service="Standard Home Clean (3 Bed / 2 Bath) — $165–$220" data-promo="">
+        <div class="guide-top">
+          <span class="guide-service">Standard Home Clean (Up to 3 Bed / 2 Bath)</span>
+          <span class="guide-rate">$165 – $220</span>
+        </div>
+        <div class="guide-desc">Kitchen, bathrooms, living areas, vacuuming, mopping, and surfaces.</div>
+        <span class="guide-action-hint">Tap to select for instant quote -&gt;</span>
+      </button>
+
+      <button type="button" class="guide-line-btn" data-service="End-of-Lease Bond Clean — $420–$680" data-promo="BOND10">
+        <div class="guide-top">
+          <span class="guide-service">End-of-Lease Bond Clean</span>
+          <span class="guide-rate">$420 – $680</span>
+        </div>
+        <div class="guide-desc">Deep kitchen/oven/rangehood, cupboards, walls spot-clean, skirting &amp; windows.</div>
+        <span class="guide-action-hint">Tap to select for instant quote -&gt;</span>
+      </button>
+
+      <button type="button" class="guide-line-btn" data-service="Commercial Office / Studio Clean — $140–$290" data-promo="OFFICE15">
+        <div class="guide-top">
+          <span class="guide-service">Commercial Office / Studio Clean</span>
+          <span class="guide-rate">$140 – $290</span>
+        </div>
+        <div class="guide-desc">Workstations, meeting rooms, amenities, bin rotation, and after-hours checklist.</div>
+        <span class="guide-action-hint">Tap to select for instant quote -&gt;</span>
+      </button>
+    </section>
+
+    <!-- 3. 4 Image Placeholders Under Interactive Pricing Guide -->
+    <section class="photo-slots-section">
+      <h2>4 Photo Slots You Can Add</h2>
+      <p class="photo-slots-sub">
+        Examples of photos a service business can add right under pricing—tap any slot to note that example in your quote request.
+      </p>
+
+      <div class="photo-slots-grid">
+        <button type="button" class="photo-slot-card" data-photo-note="Interested in Before & After Kitchen / Oven example">
+          <div class="photo-slot-box">
+            <span>IMAGE SLOT 1</span>
+            <span>Before &amp; After</span>
+          </div>
+          <div class="photo-slot-title">Kitchen &amp; Oven Clean</div>
+          <div class="photo-slot-example">Ex: Side-by-side cooktop, rangehood &amp; oven shine.</div>
+        </button>
+
+        <button type="button" class="photo-slot-card" data-photo-note="Interested in Bathroom & Tile Detail example">
+          <div class="photo-slot-box">
+            <span>IMAGE SLOT 2</span>
+            <span>Wet Areas</span>
+          </div>
+          <div class="photo-slot-title">Bathrooms &amp; Glass</div>
+          <div class="photo-slot-example">Ex: Descaled shower screens, taps &amp; bright floor tiles.</div>
+        </button>
+
+        <button type="button" class="photo-slot-card" data-photo-note="Interested in Bond Handover / Living Space example">
+          <div class="photo-slot-box">
+            <span>IMAGE SLOT 3</span>
+            <span>Handover Ready</span>
+          </div>
+          <div class="photo-slot-title">Living &amp; Flooring</div>
+          <div class="photo-slot-example">Ex: Clean skirting boards, windows &amp; vacuum lines.</div>
+        </button>
+
+        <button type="button" class="photo-slot-card" data-photo-note="Interested in Local Crew / Gear example">
+          <div class="photo-slot-box">
+            <span>IMAGE SLOT 4</span>
+            <span>Local Crew</span>
+          </div>
+          <div class="photo-slot-title">Team &amp; Supplies</div>
+          <div class="photo-slot-example">Ex: Branded kit, checklists or friendly local crew.</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. Suburb Checker -->
+    <div class="checker-section-wrap">
+      <section class="checker-card">
+        <h2>Check your <span>service suburb</span></h2>
+        <p>Enter a suburb or postcode to check local cleaning &amp; property care availability.</p>
+        <div class="checker-form">
+          <input id="suburbInput" class="checker-input" type="text" value="Ascot Vale, 3032" placeholder="Suburb or postcode" />
+          <button type="button" id="checkSuburbBtn" class="checker-btn">Search</button>
+        </div>
+        <div id="suburbResult" class="checker-status">Covered: Local service teams active in Ascot Vale, 3032.</div>
+      </section>
+    </div>
+
+    <!-- 5. Swiping Promo Codes Carousel -->
+    <section class="carousel-section">
+      <div class="carousel-label">Swipe Promo Codes, Discounts &amp; Reviews -&gt;</div>
+      <div class="carousel-track">
+        <article class="promo-slide">
+          <div class="promo-banner">$35 OFF FIRST REGULAR HOME CLEAN</div>
+          <div class="promo-body">
+            <div>
+              <span class="promo-code-chip">CODE: CLEAN35</span>
+              <h3 class="promo-title">New recurring client welcome discount</h3>
+              <p class="promo-copy">Applies to first weekly or fortnightly home booking.</p>
+            </div>
+            <button type="button" class="promo-pill-btn" data-promo-code="CLEAN35">Use code CLEAN35 -&gt;</button>
+          </div>
+        </article>
+
+        <article class="promo-slide">
+          <div class="promo-banner">10% OFF END-OF-LEASE PACKS</div>
+          <div class="promo-body">
+            <div>
+              <span class="promo-code-chip">CODE: BOND10</span>
+              <h3 class="promo-title">Bundle oven &amp; interior window detailing</h3>
+              <p class="promo-copy">Great for tenants and property managers preparing handover.</p>
+            </div>
+            <button type="button" class="promo-pill-btn" data-promo-code="BOND10">Use code BOND10 -&gt;</button>
+          </div>
+        </article>
+
+        <article class="promo-slide">
+          <div class="promo-banner">★★★★★ CLIENT REVIEW — MOONEE PONDS</div>
+          <div class="promo-body">
+            <div>
+              <span class="promo-code-chip">VERIFIED LOCAL FEEDBACK</span>
+              <h3 class="promo-title">"Turned up on time and got full bond back."</h3>
+              <p class="promo-copy">— Chloe R., Moonee Ponds VIC. Clear pricing and fast replies.</p>
+            </div>
+            <a href="#quote-form-section" class="promo-pill-btn">Book similar job -&gt;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- 7. Final Section B: Service Website FAQs -->
+    <section class="faq-section">
+      <h2>Service Website FAQs</h2>
+
+      <details class="faq-item" open>
+        <summary>How do I pick a guide price and promo code?</summary>
+        <p>
+          Tap any pricing guide line or promo card above to pre-fill the enquiry form, or choose your service manually in the form.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How does the WhatsApp message populate when someone hits SUBMIT?</summary>
+        <p>
+          All fields from the form—name, phone, suburb, chosen pricing guide line, promo code, and job notes—are compiled into a structured message sent straight to +61 434 195 228.
+        </p>
+      </details>
+    </section>
+
+    <!-- 6. Final Section A: Instant Quote & WhatsApp Dispatch Form -->
+    <div class="quote-section-wrap">
+      <section id="quote-form-section" class="quote-section">
+        <h2>Instant Quote &amp; WhatsApp Dispatch</h2>
+        <p class="quote-intro">
+          Fill out your details below and hit <strong>SUBMIT</strong> to populate and send your enquiry straight to WhatsApp.
+        </p>
+
+        <form id="serviceQuoteForm">
+          <div class="form-field">
+            <label for="sName">Your Name *</label>
+            <input id="sName" type="text" placeholder="e.g. Jordan Lee" required />
+          </div>
+
+          <div class="form-field">
+            <label for="sPhone">Mobile / Return Number *</label>
+            <input id="sPhone" type="tel" placeholder="e.g. 0423 555 890" required />
+          </div>
+
+          <div class="form-field">
+            <label for="sSuburb">Suburb &amp; Postcode *</label>
+            <input id="sSuburb" type="text" value="Ascot Vale, 3032" required />
+          </div>
+
+          <div class="form-field">
+            <label for="sServiceLine">Selected Pricing Guide Line</label>
+            <select id="sServiceLine">
+              <option value="Standard Home Clean (3 Bed / 2 Bath) — $165–$220">Standard Home Clean (3 Bed / 2 Bath) — $165–$220</option>
+              <option value="End-of-Lease Bond Clean — $420–$680">End-of-Lease Bond Clean — $420–$680</option>
+              <option value="Commercial Office / Studio Clean — $140–$290">Commercial Office / Studio Clean — $140–$290</option>
+              <option value="Custom Local Service Quote">Custom Local Service Quote</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="sPromo">Promo Code Applied</label>
+            <input id="sPromo" type="text" placeholder="e.g. CLEAN35 or BOND10" />
+          </div>
+
+          <div class="form-field">
+            <label for="sDetails">Job / Enquiry Details *</label>
+            <textarea id="sDetails" placeholder="Tell us about the property, bedrooms/bathrooms, preferred date, or service notes..." required></textarea>
+          </div>
+
+          <div class="quote-actions">
+            <button type="submit" class="btn-wa-submit">SUBMIT TO WHATSAPP</button>
+            <a href="tel:+61434195228" class="btn-call-secondary">CALL US NOW</a>
+          </div>
+        </form>
+      </section>
+    </div>
+
+
+    <!-- 8. Footer: Business Name, ABN, Suburb & State -->
+    <footer class="site-footer">
+      <div class="footer-business-name">CrispCare Property &amp; Cleaning VIC</div>
+      <div class="footer-abn">ABN: 00 000 000 000</div>
+      <div class="footer-location">Ascot Vale, VIC</div>
+    </footer>
+  </div>
+<div class="footer-back-row">
+  <button type="button" class="footer-back-btn" onclick="history.back()">&lt;- BACK</button>
+</div>
+
+  <script>
+    (function () {
+      const checkBtn = document.getElementById('checkSuburbBtn');
+      const suburbInput = document.getElementById('suburbInput');
+      const suburbResult = document.getElementById('suburbResult');
+      const sSuburb = document.getElementById('sSuburb');
+      const sServiceLine = document.getElementById('sServiceLine');
+      const sPromo = document.getElementById('sPromo');
+      const sDetails = document.getElementById('sDetails');
+      const form = document.getElementById('serviceQuoteForm');
+
+      function buildMessage() {
+        return (
+`JOB SEEKER VIC — SERVICE QUOTE ENQUIRY
+--------------------------------------
+Name: ${document.getElementById('sName').value.trim() || '(Not entered yet)'}
+Phone: ${document.getElementById('sPhone').value.trim() || '(Not entered yet)'}
+Suburb: ${sSuburb.value.trim() || 'Ascot Vale, VIC'}
+Pricing Guide Line: ${sServiceLine.value}
+Promo Code: ${sPromo.value.trim() || 'None'}
+Enquiry Details: ${sDetails.value.trim() || '(Not entered yet)'}`
+        );
+      }
+
+      checkBtn.addEventListener('click', function () {
+        const val = suburbInput.value.trim() || 'Ascot Vale, 3032';
+        suburbResult.textContent = `Covered: Local service teams active in ${val}.`;
+        sSuburb.value = val;
+      });
+
+      document.querySelectorAll('.guide-line-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.guide-line-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+
+          const svc = btn.getAttribute('data-service');
+          const promo = btn.getAttribute('data-promo') || '';
+          const match = Array.from(sServiceLine.options).some(o => o.value === svc);
+          if (match) sServiceLine.value = svc;
+          if (promo) sPromo.value = promo;
+
+          document.getElementById('quote-form-section').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('[data-promo-code]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          sPromo.value = btn.getAttribute('data-promo-code');
+          document.getElementById('quote-form-section').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('[data-photo-note]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const note = btn.getAttribute('data-photo-note');
+          if (!sDetails.value.includes(note)) {
+            sDetails.value = sDetails.value.trim()
+              ? `${sDetails.value.trim()} — ${note}`
+              : note;
+          }
+          document.getElementById('quote-form-section').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const message = buildMessage();
+        const waUrl = `https://wa.me/61434195228?text=${encodeURIComponent(message)}`;
+        window.location.href = waUrl;
+      });
+    })();
+  </script>
+</body>
+</html>

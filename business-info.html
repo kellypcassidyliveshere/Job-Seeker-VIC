@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>More Info: Business Setup | Job Seeker VIC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #050507;
+      --surface: #0c0d10;
+      --letter-bg: #111318;
+      --strip-bg: #171a21;
+      --silver-bright: #f8fafc;
+      --silver: #cbd5e1;
+      --silver-dim: #94a3b8;
+      --silver-line: rgba(203, 213, 225, 0.22);
+      --gold: #eab308;
+      --gold-bright: #fde047;
+      --gold-warm: #f59e0b;
+      --royal-bright: #3b82f6;
+      --royal: #1d4ed8;
+      --font-display: "Fredoka", "Arial Rounded MT Bold", system-ui, sans-serif;
+      --font-body: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background:
+        radial-gradient(circle at top center, rgba(203, 213, 225, 0.08), transparent 48%),
+        radial-gradient(circle at bottom center, rgba(234, 179, 8, 0.07), transparent 55%),
+        var(--black);
+      color: var(--silver-bright);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .top-brand {
+      text-align: center;
+      padding-bottom: 16px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--silver-line);
+    }
+
+    .top-brand a {
+      font-family: var(--font-display);
+      display: inline-block;
+      font-size: clamp(1.95rem, 8.5vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.08;
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-warm) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sub-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .sub-nav a {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--silver-line);
+      color: var(--silver);
+      background: var(--surface);
+    }
+
+    .sub-nav a.active,
+    .sub-nav a:hover {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    .letter-shell {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(203, 213, 225, 0.28);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75);
+      background: var(--letter-bg);
+    }
+
+    .banner-top {
+      background: linear-gradient(135deg, #272213 0%, #eab308 42%, #cbd5e1 100%);
+      padding: 22px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .banner-brand-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #050507;
+      line-height: 1.1;
+    }
+
+    .banner-brand-sub {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #18181b;
+      margin-top: 3px;
+    }
+
+    .banner-btn {
+      font-family: var(--font-display);
+      background: #090a0d;
+      color: var(--gold-bright);
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .stats-strip {
+      background: var(--strip-bg);
+      border-bottom: 1px solid var(--silver-line);
+      padding: 14px 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--silver-dim);
+      margin-top: 3px;
+    }
+
+    .letter-body {
+      padding: 28px 24px 32px;
+      font-size: 0.97rem;
+      color: var(--silver-bright);
+    }
+
+    .letter-body p {
+      margin-bottom: 18px;
+      color: var(--silver);
+    }
+
+    .letter-body p.greeting {
+      color: var(--silver-bright);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .letter-body p strong {
+      color: var(--silver-bright);
+    }
+
+    .inline-link {
+      display: inline-block;
+      color: var(--gold-bright);
+      font-weight: 700;
+      border-bottom: 1px dashed rgba(253, 224, 71, 0.55);
+      padding-bottom: 1px;
+      margin: 2px 0 6px;
+    }
+
+    .bullet-list {
+      list-style: none;
+      margin: 14px 0 22px;
+      padding-left: 4px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 11px;
+      color: var(--silver);
+      font-size: 0.95rem;
+    }
+
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--gold-bright);
+      font-weight: 800;
+    }
+
+    .bullet-list li strong {
+      color: var(--gold-bright);
+    }
+
+    .demo-box {
+      background: var(--surface);
+      border: 1px solid var(--silver-line);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 18px 0 12px;
+    }
+
+    .demo-heading {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--silver-bright);
+      margin-bottom: 6px;
+    }
+
+    .demo-copy {
+      font-size: 0.88rem;
+      color: var(--silver-dim);
+      margin-bottom: 12px;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .demo-btn {
+      font-family: var(--font-display);
+      display: block;
+      text-align: center;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--strip-bg);
+      color: var(--gold-bright);
+      border: 1px solid rgba(253, 224, 71, 0.4);
+    }
+
+    .demo-btn:hover {
+      border-color: var(--gold-bright);
+      background: #1f2430;
+    }
+
+    .royal-btn {
+      font-family: var(--font-display);
+      display: block;
+      width: 100%;
+      text-align: center;
+      margin-top: 14px;
+      background: linear-gradient(180deg, var(--royal-bright), var(--royal));
+      color: #ffffff;
+      font-weight: 700;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 1rem;
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.4);
+    }
+
+    .closing-box {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--silver-line);
+    }
+
+    .cta-btn {
+      font-family: var(--font-display);
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold-warm));
+      color: #050507;
+      font-weight: 700;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 1.02rem;
+      margin-top: 16px;
+      box-shadow: 0 6px 18px rgba(234, 179, 8, 0.25);
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--silver-dim);
+    }
+
+    @media (max-width: 440px) {
+      .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px 8px;
+      }
+      .demo-grid {
+        grid-template-columns: 1fr;
+      }
+      .letter-body {
+        padding: 24px 18px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top-brand">
+      <a href="index.html">JOB SEEKER VIC</a>
+    </header>
+
+    <nav class="sub-nav" aria-label="Page Navigation">
+      <a href="index.html">Home</a>
+      <a href="business-setup.html" class="active">Business Setup</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="workforce-support.html">Workforce</a>
+      <a href="cyber-lounge.html">Cyber Lounge</a>
+    </nav>
+
+    <article class="letter-shell">
+      <div class="banner-top">
+        <div>
+          <div class="banner-brand-title">LAUNCHPAD VIC</div>
+          <div class="banner-brand-sub">Small Business Setup &amp; Systems</div>
+        </div>
+        <a href="business-setup.html" class="banner-btn">← Back to Setup</a>
+      </div>
+
+      <div class="stats-strip">
+        <div>
+          <div class="stat-num">Local SEO</div>
+          <div class="stat-label">Google Maps</div>
+        </div>
+        <div>
+          <div class="stat-num">Mobile Web</div>
+          <div class="stat-label">Fast &amp; Ready</div>
+        </div>
+        <div>
+          <div class="stat-num">QR Packs</div>
+          <div class="stat-label">Print &amp; Scan</div>
+        </div>
+        <div>
+          <div class="stat-num">✓ SOPs</div>
+          <div class="stat-label">Day-One Systems</div>
+        </div>
+      </div>
+
+      <div class="letter-body">
+        <p class="greeting">Hey There!</p>
+
+        <p>Kelly here, Ecosystem Brand Architect at <strong>Job Seeker VIC</strong>.</p>
+
+        <p>You wanted the full picture on what our Small Business Setup &amp; Launchpad actually covers, so let's get straight to it.</p>
+
+        <p>
+          <a href="cyber-lounge.html" class="inline-link">See how our Union Rd Ascot Vale hub supports new founders →</a>
+        </p>
+
+        <p>If you're wondering, <strong>"Okay, but what am I actually getting?"</strong> fair question.</p>
+
+        <p>
+          We help skilled trades, sole traders, and local operators turn what they already know into a real,
+          professional business—with the digital setup, customer tools, and daily systems built for you so you can start trading cleanly.
+        </p>
+
+        <p>Here's what that looks like:</p>
+
+        <ul class="bullet-list">
+          <li><strong>Get Found Locally:</strong> We set up, verify, and optimize your Google Business Profile so local customers find you on Google Maps and Search.</li>
+          <li><strong>Mobile-First Website:</strong> We build a clean, fast site with clear pricing, service breakdowns, location info, and direct call or WhatsApp inquiry buttons.</li>
+          <li><strong>Customer &amp; Promo Tools:</strong> We create custom, print-ready QR code packs for instant promo offers, digital price lists or menus, and Google review collection.</li>
+          <li><strong>Simple Daily Workflows:</strong> We put together tailored Standard Operating Procedures (SOPs)—covering opening/closing checklists, quoting, invoicing, customer service, and safety.</li>
+        </ul>
+
+        <p>
+          Because a logo or a website on its own isn't a business. It needs local visibility, a clear way for customers
+          to book or buy, simple daily checklists, and someone behind it ready to put in the work. That last part is you.
+        </p>
+
+        <p>
+          You don't need to arrive knowing how to build a website, rank on Google, or write operating manuals. That's why we're here.
+        </p>
+
+        <div class="demo-box">
+          <div class="demo-heading">Preview Sample Mobile Websites</div>
+          <div class="demo-copy">Tap through two sample layouts showing how we structure sites for local trades and service businesses:</div>
+          <div class="demo-grid">
+            <a href="demo-tradie.html" class="demo-btn">Tradie Demo Site →</a>
+            <a href="demo-services.html" class="demo-btn">Service Demo Site →</a>
+          </div>
+        </div>
+
+        <a href="pricing.html" class="royal-btn">View Pricing &amp; Packages →</a>
+
+        <div class="closing-box">
+          <p style="margin-bottom: 6px; color: var(--silver-bright); font-weight: 700;">Ready to get your setup moving?</p>
+          <p style="margin-bottom: 0;">
+            Drop by our <strong>Union Road, Ascot Vale</strong> hub to walk through your setup, test your QR promo pack, and get ready for day one.
+          </p>
+          <a href="cyber-lounge.html" class="cta-btn">Explore the Ascot Vale Hub &amp; Pods →</a>
+        </div>
+      </div>
+    </article>
+
+    <footer>
+      Job Seeker VIC <br> ABN: 46 262 068 489 <br> Melbourne, Victoria
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Demo: Basic | SparkLine Electrical VIC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #009999;
+      --teal-dark: #063838;
+      --mint-tile: #88d8d5;
+      --yellow: #fde047;
+      --cream: #fdf4e7;
+      --ink: #111827;
+      --muted: #4b5563;
+      --periwinkle: #93b4f5;
+      --border: #e5e7eb;
+      --font-main: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .mobile-shell {
+      max-width: 440px;
+      margin: 0 auto;
+      background: var(--cream);
+      min-height: 100vh;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
+      padding-bottom: 40px;
+    }
+
+    /* Sticky Top Header: Live Demo: Basic on left, HOME & PRICING stacked on right */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--teal-dark);
+      color: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .demo-label-left {
+      color: var(--yellow);
+    }
+
+    .header-btn-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+    }
+
+    .top-pill-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+
+    .top-pill-btn:hover {
+      background: var(--yellow);
+      color: var(--ink);
+      border-color: var(--yellow);
+    }
+
+    /* Section 1: Teal Hero + 2x2 Grid + Electrician Photo */
+    .hero-teal {
+      background: var(--teal);
+      padding: 18px 18px 0;
+      color: var(--ink);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wordmark {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #062c2c;
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-quote-pill {
+      display: block;
+      width: 100%;
+      background: var(--yellow);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: 0.02em;
+      text-align: center;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-call-pill {
+      display: block;
+      width: 100%;
+      background: #ffffff;
+      color: var(--teal-dark);
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: 0.02em;
+      text-align: center;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--teal-dark);
+    }
+
+    .sub-link-row {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .sub-link {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .grid-2x2-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-bottom: 16px;
+    }
+
+    .tile-card {
+      background: var(--mint-tile);
+      border-radius: 14px;
+      padding: 18px 12px;
+      text-align: center;
+      min-height: 126px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tile-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .center-badge {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -58%);
+      width: 66px;
+      height: 66px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.05;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      z-index: 3;
+    }
+
+    .wave-photo-box {
+      position: relative;
+      margin: 6px -18px 0;
+      background: #67c5c2;
+      border-top-left-radius: 50% 34px;
+      border-top-right-radius: 50% 34px;
+      overflow: hidden;
+      padding-top: 10px;
+    }
+
+    .wave-photo-box img {
+      display: block;
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    /* Section 2: Basic vs Multifunctional Comparison Table */
+    .compare-section {
+      padding: 26px 16px 12px;
+    }
+
+    .compare-heading {
+      text-align: center;
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .compare-sub {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 360px;
+      margin: 0 auto 20px;
+    }
+
+    .compare-sub strong {
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    .comp-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .comp-table th.col-full {
+      background: var(--periwinkle);
+      color: var(--ink);
+      width: 52%;
+      padding: 14px 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.25;
+      border-right: 1px solid #d1d5db;
+    }
+
+    .comp-table th.col-basic {
+      background: #ffffff;
+      color: var(--ink);
+      width: 48%;
+      padding: 14px 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .comp-table th span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .feature-row-title td {
+      background: #ffffff;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink);
+      padding: 12px 10px 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .value-row td.cell-full {
+      background: var(--periwinkle);
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 11px 10px;
+      border-right: 1px solid #d1d5db;
+    }
+
+    .value-row td.cell-basic {
+      background: #ffffff;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 11px 10px;
+    }
+
+    /* Section 3: Real Electrician Services & Guide Quotes */
+    .quotes-section {
+      padding: 20px 14px 0;
+    }
+
+    .quotes-section h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .quote-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .quote-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .quote-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    .quote-price {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--yellow);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .quote-detail {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Section 4: Suburb / Postcode Checker */
+    .checker-card {
+      margin: 20px 14px 0;
+      background: var(--teal-dark);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    .checker-card h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .checker-card h2 span {
+      color: #5eead4;
+    }
+
+    .checker-card p {
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      margin-bottom: 16px;
+    }
+
+    .checker-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .checker-input {
+      flex: 1;
+      background: #ffffff;
+      color: var(--ink);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .checker-btn {
+      background: var(--yellow);
+      color: var(--ink);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .checker-status {
+      font-size: 0.8rem;
+      color: #fde047;
+      min-height: 20px;
+      margin-top: 6px;
+    }
+
+    /* Section 5: Basic Contact Block */
+    .contact-section {
+      margin: 20px 14px 0;
+      background: #ffffff;
+      border: 2px solid var(--teal);
+      border-radius: 20px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .contact-section h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+    }
+
+    .contact-section p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-call-dark {
+      display: block;
+      width: 100%;
+      background: var(--teal-dark);
+      color: var(--yellow);
+      text-align: center;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: var(--font-main);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="sticky-header">
+      <span class="demo-label-left">Live Demo: Basic</span>
+      <div class="header-btn-stack">
+        <a href="index.html" class="top-pill-btn">HOME</a>
+        <a href="pricing.html" class="top-pill-btn">PRICING</a>
+      </div>
+    </header>
+
+    <!-- Hero + 2x2 Grid + Electrician Photo -->
+    <section class="hero-teal">
+      <div class="brand-row">
+        <span class="brand-wordmark">SparkLine VIC</span>
+        <span class="brand-sub">licensed local electrician demo</span>
+      </div>
+
+      <h1 class="hero-title">Licensed electrician quotes made fast and clear.</h1>
+
+      <div class="cta-stack">
+        <a href="#services-quotes" class="btn-quote-pill">GET A QUOTE</a>
+        <a href="tel:+61434195228" class="btn-call-pill">CALL US NOW</a>
+      </div>
+
+      <div class="sub-link-row">
+        <a href="#comparison" class="sub-link">Compare basic vs. multifunctional site &gt;</a>
+      </div>
+
+      <div class="grid-2x2-wrap">
+        <div class="center-badge">and<br />more!</div>
+
+        <div class="tile-card">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" aria-hidden="true">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+          </svg>
+          <div class="tile-label">Switchboard &amp;<br />safety upgrades</div>
+        </div>
+
+        <div class="tile-card">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" aria-hidden="true">
+            <rect x="5" y="2" width="14" height="20" rx="2" />
+            <path d="M12 18h.01" />
+          </svg>
+          <div class="tile-label">Mobile-first<br />service page</div>
+        </div>
+
+        <div class="tile-card">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          <div class="tile-label">RCD &amp; smoke<br />alarm compliance</div>
+        </div>
+
+        <div class="tile-card">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <div class="tile-label">Upfront guide<br />price ranges</div>
+        </div>
+      </div>
+
+      <div class="wave-photo-box">
+        <img src="electrician.jpg" alt="Electrician working on electrical switchboard panel" />
+      </div>
+    </section>
+
+    <!-- Real Electrician Services & Guide Quotes -->
+    <section id="services-quotes" class="quotes-section">
+      <h2>Electrical Services &amp; Real Guide Quotes</h2>
+
+      <div class="quote-card">
+        <div class="quote-top">
+          <div class="quote-name">Switchboard &amp; RCD Safety Upgrade</div>
+          <div class="quote-price">$680 – $1,150</div>
+        </div>
+        <div class="quote-detail">Upgrade old ceramic fuses to safety switches (RCDs/RCBOs), circuit labelling, and safety compliance test.</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-top">
+          <div class="quote-name">LED Downlight or Powerpoint Install</div>
+          <div class="quote-price">$180 – $320</div>
+        </div>
+        <div class="quote-detail">Supply and fit up to 4 LED downlights or install 2 additional double powerpoints in standard walls.</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-top">
+          <div class="quote-name">Interconnected Smoke Alarm Upgrade</div>
+          <div class="quote-price">$240 – $450</div>
+        </div>
+        <div class="quote-detail">Install and interconnect photoelectric smoke alarms to meet Victorian rental and home safety standards.</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-top">
+          <div class="quote-name">EV Charger Circuit &amp; Wallbox Install</div>
+          <div class="quote-price">$1,250 – $2,100</div>
+        </div>
+        <div class="quote-detail">Dedicated circuit cable run, switchboard load check, and wall charger mount with testing certificate.</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-top">
+          <div class="quote-name">Fault Finding &amp; Tripping Circuit Repair</div>
+          <div class="quote-price">$140 – $260</div>
+        </div>
+        <div class="quote-detail">Diagnose tripped safety switches, dead power outlets, or flickering lights with upfront repair options.</div>
+      </div>
+    </section>
+
+    <!-- Suburb / Postcode Checker -->
+    <section class="checker-card">
+      <h2>Check your <span>service suburb</span></h2>
+      <p>Enter a suburb or postcode to see local electrical callout coverage.</p>
+      <div class="checker-form">
+        <input id="suburbInput" class="checker-input" type="text" value="Ascot Vale, 3032" placeholder="Suburb or postcode" />
+        <button type="button" id="checkSuburbBtn" class="checker-btn">Search</button>
+      </div>
+      <div id="suburbResult" class="checker-status">Covered: Same-day electrical quotes in Ascot Vale, 3032.</div>
+    </section>
+
+    <!-- Basic Direct Contact -->
+    <section class="contact-section">
+      <h2>Ready to Book a Quote?</h2>
+      <p>Call direct or email for a standard electrical quote on this basic layout.</p>
+      <div class="contact-actions">
+        <a href="tel:+61434195228" class="btn-call-dark">CALL US NOW</a>
+        <a href="mailto:hello@jobseekervic.com.au?subject=SparkLine%20Electrical%20Quote%20Enquiry" class="btn-quote-pill">EMAIL FOR QUOTE</a>
+      </div>
+    </section>
+  </div>
+<style>
+  .basic-site-footer {
+    background: #092c28;
+    border-top: 2px solid #facc15;
+    padding: 20px 16px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-details-col {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    line-height: 1.3;
+  }
+
+  .footer-biz-name {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .footer-biz-abn {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #fde68a;
+  }
+
+  .footer-biz-loc {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+
+  .footer-back-row {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .footer-back-btn {
+    background: transparent;
+    color: #facc15;
+    border: 1.5px solid #facc15;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+  }
+
+  .footer-back-btn:hover {
+    background: #facc15;
+    color: #092c28;
+  }
+</style>
+
+<footer class="basic-site-footer">
+  <div class="footer-details-col">
+    <div class="footer-biz-name">SparkLine VIC Electrical</div>
+    <div class="footer-biz-abn">ABN: 00 000 000 000</div>
+    <div class="footer-biz-loc">Ascot Vale, VIC</div>
+  </div>
+  <div class="footer-back-row">
+    <button type="button" class="footer-back-btn" onclick="history.back()">&lt;- BACK</button>
+  </div>
+</footer>
+  <script>
+    (function () {
+      const checkBtn = document.getElementById('checkSuburbBtn');
+      const suburbInput = document.getElementById('suburbInput');
+      const suburbResult = document.getElementById('suburbResult');
+
+      checkBtn.addEventListener('click', function () {
+        const val = suburbInput.value.trim() || 'Ascot Vale, 3032';
+        suburbResult.textContent = `Covered: Same-day electrical quotes in ${val}.`;
+      });
+    })();
+  </script>
+</body>
+</html>

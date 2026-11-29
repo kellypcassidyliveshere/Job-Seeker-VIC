@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Setup &amp; Launchpad | Job Seeker VIC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111315;
+      --card: #1a1d21;
+      --card-hover: #22262c;
+      --border: #2c3138;
+      --gold: #facc15;
+      --gold-dim: rgba(250, 204, 21, 0.45);
+      --royal: #1d4ed8;
+      --royal-hover: #2563eb;
+      --royal-border: #3b82f6;
+      --text: #f3f4f6;
+      --muted: #cbd5e1;
+      --font-main: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+
+    header {
+      text-align: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .brand-logo {
+      font-family: var(--font-main);
+      font-size: clamp(2.1rem, 7vw, 2.75rem);
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      display: inline-block;
+      padding-bottom: 10px;
+      position: relative;
+      line-height: 1.1;
+    }
+
+    .brand-logo::after {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
+    }
+
+    .pill-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .pill-link {
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #16181b;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 18px;
+      transition: all 0.15s ease;
+    }
+
+    .pill-link:hover {
+      border-color: var(--gold-dim);
+    }
+
+    .pill-link.active {
+      color: var(--gold);
+      border-color: var(--gold);
+      background: rgba(250, 204, 21, 0.08);
+    }
+
+    .kicker {
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: var(--font-main);
+      font-size: clamp(1.6rem, 5.5vw, 2.05rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      font-family: var(--font-main);
+      font-size: 0.96rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .offer-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 20px;
+    }
+
+    .offer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .offer-list li {
+      position: relative;
+      padding-left: 18px;
+      font-family: var(--font-main);
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .offer-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold);
+      font-size: 0.85rem;
+    }
+
+    .offer-list strong {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .body-copy {
+      font-family: var(--font-main);
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .demo-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 18px;
+    }
+
+    .demo-box-title {
+      font-family: var(--font-main);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .demo-box-sub {
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .demo-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .demo-outline-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: #14171a;
+      border: 1px solid #343a42;
+      border-radius: 12px;
+      padding: 15px 16px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .demo-outline-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--gold-dim);
+    }
+
+    .pricing-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-main);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--royal);
+      border: 1px solid var(--royal-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.28);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .pricing-btn:hover {
+      background: var(--royal-hover);
+      transform: translateY(-1px);
+    }
+
+    .closing-heading {
+      font-family: var(--font-main);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    footer {
+      text-align: center;
+      font-family: var(--font-main);
+      font-size: 0.8rem;
+      color: #9ca3af;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header>
+      <a href="index.html" class="brand-logo">JOB SEEKER VIC</a>
+    </header>
+
+    <nav class="pill-nav" aria-label="Primary Navigation">
+      <a href="index.html" class="pill-link">Home</a>
+      <a href="business-setup.html" class="pill-link active">Business Setup</a>
+      <a href="workforce-support.html" class="pill-link">Workforce</a>
+      <a href="cyber-lounge.html" class="pill-link">Cyber Lounge</a>
+    </nav>
+
+    <main>
+      <div class="kicker">Small Business Setup</div>
+      <h1>What You'll Walk Away With...</h1>
+      <p class="lead">
+        Launch with the essentials already in place. We help tradies, sole traders and local operators get found, look professional, attract enquiries and operate confidently from day one.
+      </p>
+
+      <section class="offer-card" aria-label="Included Deliverables">
+        <ul class="offer-list">
+          <li>
+            <strong>Get Found Locally:</strong> Get found by local customers when they're ready to buy. Google Business Profile setup, verification, and local SEO for Google Maps and Search.
+          </li>
+          <li>
+            <strong>Web Presence:</strong> Give customers a professional first impression and a simple way to contact you. Fast, mobile-first websites with clear pricing, service breakdowns, location info, and direct call or WhatsApp inquiries.
+          </li>
+          <li>
+            <strong>Customer and Promo Tools:</strong> Turn interested people into paying customers and repeat business. Print-ready QR code packs for instant promos, digital menus or price lists, and Google review collection.
+          </li>
+          <li>
+            <strong>Simple Daily Workflows:</strong> Operate consistently and spend less time figuring things out each day. Tailored SOPs covering opening/closing checklists, quoting, invoicing, customer service, and safety.
+          </li>
+        </ul>
+      </section>
+
+    
+      <section class="demo-box" aria-label="Preview Sample Mobile Websites">
+        <div class="demo-box-title">Preview Sample Mobile Websites</div>
+        <p class="demo-box-sub">
+          Tap through two sample layouts showing how we structure sites for basic or full tier:
+        </p>
+        <div class="demo-btn-stack">
+          <a href="demo-tradie.html" class="demo-outline-btn">Basic Demo Site →</a>
+          <a href="demo-services.html" class="demo-outline-btn">Full Demo Site →</a>
+        </div>
+      </section>
+
+      <a href="pricing.html" class="pricing-btn">View Pricing &amp; Packages →</a>
+
+      <h2 class="closing-heading">Ready to get your setup moving?</h2>
+    </main>
+
+    <footer>
+      Job Seeker VIC &bull; ABN: 46 262 068 489 &bull; Melbourne, VIC
+    </footer>
+  </div>
+
+</body>
+</html>
