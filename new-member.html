@@ -700,39 +700,39 @@
           </div>
         </div>
 
-        <div class="btn-row">
-          <button type="submit" class="btn-wa">Submit &amp; Send Authorisation via WhatsApp</button>
-          <button type="button" class="btn-primary" id="previewBtn">Preview Signed Form</button>
-          <button type="button" class="btn-secondary" onclick="window.print()">Print / Save PDF</button>
-         <button type="button" id="emailBtn" class="btn-email">Email Us Authorisation</button>
-        </div>
-
-<!-- Action Buttons -->
-<div class="auth-actions" style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
-  <button type="button" id="btnWhatsApp" class="btn-whatsapp" onclick="sendAuthorisation('whatsapp')">
-    Submit &amp; Send Authorisation via WhatsApp
+       
+<!-- 3 Action Buttons -->
+<div class="btn-row" style="display:flex; flex-direction:column; gap:12px; margin-top:18px;">
+  <button type="button" onclick="handleFormAction('whatsapp')"
+    style="width:100%; padding:15px 18px; border:none; border-radius:12px; background:#15803d; color:#ffffff; font-weight:700; font-size:16px; cursor:pointer; box-shadow:0 4px 10px rgba(21,128,61,0.25);">
+    Send via WhatsApp
   </button>
 
-  <button type="button" id="btnPreview" class="btn-preview" onclick="previewSignedForm()">
-    Preview Signed Form
+  <button type="button" onclick="handleFormAction('preview')"
+    style="width:100%; padding:15px 18px; border:none; border-radius:12px; background:#1d4ed8; color:#ffffff; font-weight:700; font-size:16px; cursor:pointer; box-shadow:0 4px 10px rgba(29,78,216,0.25);">
+    Preview &amp; Save
   </button>
 
-  <button type="button" id="btnPrint" class="btn-print" onclick="window.print()">
-    Print / Save PDF
+  <button type="button" onclick="handleFormAction('email')"
+    style="width:100%; padding:15px 18px; border:none; border-radius:12px; background:#facc15; color:#0f172a; font-weight:700; font-size:16px; cursor:pointer; box-shadow:0 4px 10px rgba(250,204,21,0.3);">
+    Email Us
   </button>
+</div>
 
-  <button type="button" id="btnEmail" class="btn-email" onclick="sendAuthorisation('email')"
-    style="padding:14px 18px; border-radius:12px; border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; font-weight:700; font-size:15px; cursor:pointer;">
-    Email Us Authorisation
-  </button>
+<!-- Live Preview & Save Box (hidden until Preview & Save is tapped) -->
+<div id="signedPreviewBox" style="display:none; margin-top:18px; padding:16px; border-radius:12px; background:#ffffff; border:2px solid #1d4ed8; color:#0f172a; text-align:left;">
+  <div style="font-size:15px; font-weight:700; color:#1d4ed8; margin-bottom:10px;">
+    Signed Form Preview
+  </div>
+  <pre id="signedPreviewContent" style="white-space:pre-wrap; font-family:inherit; font-size:14px; line-height:1.5; margin:0;"></pre>
 </div>
 
 <script>
   // Replace with your Australian mobile in international format (e.g. 61412345678)
-  const JSV_WHATSAPP_NUMBER = "61400000000";
+  const JSV_WHATSAPP_NUMBER = "61434195228";
   const JSV_EMAIL = "info@jobseekervic.online";
 
-  function buildAuthorisationText() {
+  function grabAllFormData() {
     // Grab all filled inputs, selects, and checked boxes inside the form
     const form = document.querySelector("form") || document.body;
     const lines = ["*JOB SEEKER VIC — CLIENT AUTHORISATION*", ""];
