@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Sourcing — Job Seeker VIC</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 18px 48px;
+      background-color: #0b0c0e;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Brand Header */
+    .site-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-title {
+      display: inline-block;
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #facc15;
+      text-decoration: none;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #facc15;
+    }
+
+    /* Pill Navigation */
+    .pill-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .pill-link {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: #141518;
+      color: #e5e7eb;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .pill-link:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+    }
+
+    .pill-link.active {
+      border-color: #facc15;
+      color: #facc15;
+    }
+
+    /* Hero / Intro Section */
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #facc15;
+    }
+
+    .page-title {
+      margin: 0 0 16px;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.18;
+      color: #ffffff;
+    }
+
+    .lead {
+      margin: 0 0 26px;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: #d1d5db;
+    }
+
+    /* Content Card */
+    .info-card {
+      background-color: #141518;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 3px solid #eab308;
+      border-radius: 18px;
+      padding: 22px 20px;
+      margin-bottom: 24px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: #d1d5db;
+    }
+
+    .feature-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #facc15;
+      font-size: 0.9rem;
+    }
+
+    .feature-list strong {
+      color: #facc15;
+      font-weight: 700;
+    }
+
+    /* CTA Button */
+    .cta-btn {
+      display: block;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 14px;
+      background-color: #2563eb;
+      color: #ffffff;
+      text-align: center;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 32px;
+    }
+
+    .cta-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a href="index.html" class="brand-title">JOB SEEKER VIC</a>
+    </header>
+
+    <nav class="pill-nav" aria-label="Main Navigation">
+      <a href="index.html" class="pill-link">Home</a>
+      <a href="business-setup.html" class="pill-link">Business Setup</a>
+      <a href="workforce-support.html" class="pill-link">Workforce</a>
+      <a href="product-sourcing.html" class="pill-link active">Product Sourcing</a>
+    </nav>
+
+    <main>
+      <p class="eyebrow">PROCUREMENT &amp; SUPPLY CHAIN</p>
+      <h1 class="page-title">Product Sourcing &amp; Wholesale Inventory</h1>
+      <p class="lead">
+        Direct supplier sourcing for new and growing businesses looking for low-cost inventory, verified quality, and reliable restocks.
+      </p>
+
+      <section class="info-card" aria-label="What We Do">
+        <ul class="feature-list">
+          <li>
+            <strong>Factory-Direct Supplier Matching:</strong> Connecting Victorian startups, retailers, and hospitality venues directly with vetted international and local manufacturers to cut out middleman markups.
+          </li>
+          <li>
+            <strong>Startup Stock &amp; Equipment Bundles:</strong> Curated opening inventory, packaging, POS hardware, and fit-out supplies tailored to your launch budget so you only order what moves.
+          </li>
+          <li>
+            <strong>Quality Checks &amp; Sample Verification:</strong> Pre-shipment inspections, sample testing, and supplier compliance checks to guarantee product standards before bulk orders leave the factory.
+          </li>
+          <li>
+            <strong>Freight, Customs &amp; Restock Coordination:</strong> End-to-end order tracking, landed-cost breakdowns, and scheduled reorder management to keep your shelves stocked without cash-flow strain.
+          </li>
+        </ul>
+      </section>
+
+      <a href="index.html#join" class="cta-btn">Request a Sourcing Quote &rarr;</a>
+    </main>
+
+    <footer class="site-footer">
+      <div>Job Seeker VIC</div>
+      <div>ABN: 46 262 068 489</div>
+      <div>Melbourne, VIC</div>
+    </footer>
+  </div>
+</body>
+</html>
