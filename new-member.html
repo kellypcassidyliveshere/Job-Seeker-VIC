@@ -706,6 +706,87 @@
           <button type="button" class="btn-secondary" onclick="window.print()">Print / Save PDF</button>
          <button type="button" id="emailBtn" class="btn-email">Email Us Authorisation</button>
         </div>
+
+<!-- Action Buttons -->
+<div class="auth-actions" style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
+  <button type="button" id="btnWhatsApp" class="btn-whatsapp" onclick="sendAuthorisation('whatsapp')">
+    Submit &amp; Send Authorisation via WhatsApp
+  </button>
+
+  <button type="button" id="btnPreview" class="btn-preview" onclick="previewSignedForm()">
+    Preview Signed Form
+  </button>
+
+  <button type="button" id="btnPrint" class="btn-print" onclick="window.print()">
+    Print / Save PDF
+  </button>
+
+  <button type="button" id="btnEmail" class="btn-email" onclick="sendAuthorisation('email')"
+    style="padding:14px 18px; border-radius:12px; border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; font-weight:700; font-size:15px; cursor:pointer;">
+    Email Us Authorisation
+  </button>
+</div>
+
+<script>
+  // Replace with your Australian mobile in international format (e.g. 61412345678)
+  const JSV_WHATSAPP_NUMBER = "61400000000";
+  const JSV_EMAIL = "info@jobseekervic.online";
+
+  function buildAuthorisationText() {
+    // Grab all filled inputs, selects, and checked boxes inside the form
+    const form = document.querySelector("form") || document.body;
+    const lines = ["*JOB SEEKER VIC — CLIENT AUTHORISATION*", ""];
+
+    form.querySelectorAll("input, select, textarea").forEach((el) => {
+      if (el.type === "button" || el.type === "submit" || el.type === "hidden") return;
+      if ((el.type === "checkbox" || el.type === "radio") && !el.checked) return;
+
+      const labelEl = el.id ? document.querySelector(`label[for="${el.id}"]`) : el.closest("label");
+      const label = (labelEl ? labelEl.innerText : el.name || el.id || "Field")
+        .replace(/\*/g, "")
+        .trim();
+      const val = (el.type === "checkbox" || el.type === "radio") ? (el.value || "Yes") : el.value.trim();
+
+      if (val) {
+        lines.push(`${label}: ${val}`);
+      }
+    });
+
+    return lines.join("\n");
+  }
+
+  function sendAuthorisation(channel) {
+    // 1. Check required fields first
+    const sigInput = document.querySelector('input[name*="sig" i], input[id*="sig" i], input[type="text"]');
+    if (sigInput && !sigInput.value.trim()) {
+      alert("Please type your full name in the Signature field before sending.");
+      sigInput.focus();
+      return;
+    }
+
+    const message = buildAuthorisationText();
+    const encoded = encodeURIComponent(message);
+
+    if (channel === "whatsapp") {
+      // Direct navigation works reliably on Android Chrome without pop-up blocking
+      window.location.href = `https://wa.me/61434195228`;
+      return;
+    }
+
+    if (channel === "email") {
+      const subject = encodeURIComponent("Client Authorisation Form — Job Seeker VIC");
+      // Keep body concise so Android Gmail never drops the mailto intent
+      const safeBody = encoded.length > 1600
+        ? encodeURIComponent(message.slice(0, 1200) + "\n\n[Full signed summary copied — paste if truncated]")
+        : encoded;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(message).catch(() => {});
+      }
+      window.location.href = `mailto:info@jobseekervic.online`;
+    }
+  }
+</script>
   <script>
     (function () {
       const btns = document.querySelectorAll('.choice-btn');
