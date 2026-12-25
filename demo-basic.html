@@ -265,12 +265,14 @@
 
     .search-row {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 14px;
     }
 
     .search-row input[type="text"] {
-      flex: 1;
+      flex: 1 1 190px;
+      min-width: 0;
       padding: 12px 14px;
       border-radius: 10px;
       border: 2px solid var(--white);
@@ -280,11 +282,12 @@
     }
 
     .search-row button {
+      flex: 0 0 auto;
       background: var(--yellow);
       color: var(--dark-teal);
       border: none;
       border-radius: 10px;
-      padding: 0 18px;
+      padding: 12px 18px;
       font-size: 0.98rem;
       font-weight: 800;
       cursor: pointer;
@@ -431,14 +434,17 @@
     <section class="suburb-box">
       <h2>Check your service suburb</h2>
       <p>Enter a suburb or postcode to check local tradie availability.</p>
+
       <div class="search-row">
         <input id="suburbInput" type="text" value="Ascot Vale, 3032" aria-label="Suburb or postcode" />
         <button type="button" onclick="checkSuburb()">Search</button>
       </div>
+
       <label class="check-row">
         <input id="sameDayCheck" type="checkbox" checked />
         <span>Include same-day callout availability</span>
       </label>
+
       <div id="suburbResult" class="suburb-result">
         Covered: Local tradie coverage active in Ascot Vale, 3032.
       </div>
