@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Demo: Basic — SparkLine VIC</title>
+  <style>
+    :root {
+      --dark-teal: #0b332d;
+      --teal: #008c7a;
+      --teal-soft: #9fdad3;
+      --cream: #f7f2e7;
+      --yellow: #ffd94a;
+      --ink: #0f2521;
+      --muted: #4b5e5a;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.45;
+    }
+
+    /* Sticky Demo Top Bar */
+    .demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--dark-teal);
+      color: var(--white);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .demo-label {
+      color: #e6e96d;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .demo-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .demo-pill {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 999px;
+      padding: 4px 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--teal);
+      padding: 24px 20px 30px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .brand-line {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+    }
+
+    .brand-line strong {
+      font-size: 1.35rem;
+      color: var(--dark-teal);
+    }
+
+    .brand-line span {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #0b2b26;
+      margin-left: 6px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 6vw, 2.6rem);
+      line-height: 1.12;
+      color: var(--dark-teal);
+      margin-bottom: 22px;
+      font-weight: 800;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      margin-bottom: 12px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--dark-teal);
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--dark-teal);
+      border: 2px solid var(--dark-teal);
+    }
+
+    .btn-dark {
+      background: var(--dark-teal);
+      color: var(--white);
+    }
+
+    .compare-link {
+      display: block;
+      text-align: center;
+      margin: 14px 0 22px;
+      color: var(--dark-teal);
+      font-weight: 700;
+      text-decoration: underline;
+      font-size: 0.98rem;
+    }
+
+    /* 2x2 Feature Grid */
+    .grid-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .tile {
+      background: var(--teal-soft);
+      border-radius: 16px;
+      padding: 18px 12px;
+      text-align: center;
+      color: var(--dark-teal);
+      font-weight: 700;
+      font-size: 0.96rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tile svg {
+      width: 30px;
+      height: 30px;
+      stroke: var(--dark-teal);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .more-badge {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--dark-teal);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.15;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Photo */
+    .photo-section {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--cream);
+    }
+
+    .photo-section img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    /* Content */
+    .content {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 26px 18px;
+    }
+
+    .content h2 {
+      font-size: 1.6rem;
+      color: var(--dark-teal);
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+
+    .price-card {
+      background: var(--white);
+      border-radius: 16px;
+      border-left: 5px solid var(--teal);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .price-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .price-top h3 {
+      font-size: 1.12rem;
+      color: var(--dark-teal);
+    }
+
+    .price-pill {
+      background: var(--yellow);
+      color: var(--dark-teal);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .price-card p {
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+
+    /* Suburb Checker */
+    .suburb-box {
+      background: var(--dark-teal);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      margin: 26px 0 20px;
+    }
+
+    .suburb-box h2 {
+      color: var(--white);
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+    }
+
+    .suburb-box h2 span {
+      color: #62cbbd;
+    }
+
+    .suburb-box p {
+      font-size: 0.96rem;
+      color: #d8ebe8;
+      margin-bottom: 16px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .search-row input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+      color: var(--dark-teal);
+    }
+
+    .search-row button {
+      background: var(--yellow);
+      color: var(--dark-teal);
+      border: none;
+      border-radius: 10px;
+      padding: 0 18px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .suburb-result {
+      color: #ffd94a;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    /* Quote Card */
+    .quote-card {
+      background: var(--white);
+      border: 2px solid var(--teal);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .quote-card h2 {
+      margin-bottom: 8px;
+    }
+
+    .quote-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark-teal);
+      color: var(--white);
+      padding: 26px 20px 30px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    footer .abn {
+      color: var(--yellow);
+      font-weight: 700;
+      margin: 4px 0;
+    }
+
+    .back-btn-wrap {
+      max-width: 600px;
+      margin: 18px auto 0;
+      text-align: left;
+    }
+
+    .back-pill {
+      display: inline-block;
+      color: var(--yellow);
+      border: 2px solid var(--yellow);
+      border-radius: 999px;
+      padding: 6px 18px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="demo-bar">
+    <div class="demo-label">Live Demo: Basic</div>
+    <div class="demo-actions">
+      <a class="demo-pill" href="index.html">HOME</a>
+      <a class="demo-pill" href="pricingfees.html">PRICING</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="brand-line">
+      <strong>SparkLine VIC</strong>
+      <span>licensed local electrician demo</span>
+    </div>
+    <h1>Licensed electrician quotes made fast and clear.</h1>
+
+    <a class="btn btn-yellow" href="#quote">GET A QUOTE</a>
+    <a class="btn btn-white" href="tel:0400000000">CALL US NOW</a>
+
+    <a class="compare-link" href="full.html">Compare basic vs. multifunctional site &gt;</a>
+
+    <div class="grid-wrap">
+      <div class="tile">
+        <svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" /></svg>
+        <span>Switchboard &amp; safety upgrades</span>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" /><line x1="12" y1="18" x2="12" y2="18.01" /></svg>
+        <span>Mobile-first service page</span>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+        <span>RCD &amp; smoke alarm compliance</span>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
+        <span>Upfront guide price ranges</span>
+      </div>
+      <div class="more-badge">and<br />more!</div>
+    </div>
+  </section>
+
+  <section class="photo-section">
+    <img src="electrician.jpg" alt="Licensed electrician inspecting a switchboard" />
+  </section>
+
+  <main class="content">
+    <h2>Electrical Services &amp; Real Guide Quotes</h2>
+
+    <article class="price-card">
+      <div class="price-top">
+        <h3>Switchboard &amp; RCD Safety Upgrade</h3>
+        <span class="price-pill">$680 – $1,150</span>
+      </div>
+      <p>Upgrade old ceramic fuses to safety switches (RCDs/RCBOs), circuit labelling, and safety compliance test.</p>
+    </article>
+
+    <article class="price-card">
+      <div class="price-top">
+        <h3>LED Downlight or Powerpoint Install</h3>
+        <span class="price-pill">$180 – $320</span>
+      </div>
+      <p>Supply and fit up to 4 LED downlights or install 2 additional double powerpoints in standard walls.</p>
+    </article>
+
+    <article class="price-card">
+      <div class="price-top">
+        <h3>Interconnected Smoke Alarm Upgrade</h3>
+        <span class="price-pill">$240 – $450</span>
+      </div>
+      <p>Supply, install, and test compliant interconnected smoke alarms to meet current Victorian safety requirements.</p>
+    </article>
+
+    <section class="suburb-box">
+      <h2>Check your <span>service suburb</span></h2>
+      <p>Enter a suburb or postcode to see local electrical callout coverage.</p>
+      <div class="search-row">
+        <input id="suburbInput" type="text" value="Ascot Vale, 3032" aria-label="Suburb or postcode" />
+        <button type="button" onclick="checkSuburb()">Search</button>
+      </div>
+      <div id="suburbResult" class="suburb-result">Covered: Same-day electrical quotes in Ascot Vale, 3032.</div>
+    </section>
+
+    <section id="quote" class="quote-card">
+      <h2>Ready to Book a Quote?</h2>
+      <p>Call direct or email for a standard electrical quote on this basic layout.</p>
+      <a class="btn btn-dark" href="tel:0400000000">CALL US NOW</a>
+      <a class="btn btn-yellow" href="mailto:quotes@sparklinevic.example">EMAIL FOR QUOTE</a>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>SparkLine VIC Electrical</strong></div>
+    <div class="abn">ABN: 00 000 000 000</div>
+    <div>Ascot Vale, VIC</div>
+    <div class="back-btn-wrap">
+      <a class="back-pill" href="pricingfees.html">&lt;- BACK</a>
+    </div>
+  </footer>
+
+  <script>
+    function checkSuburb() {
+      const value = document.getElementById("suburbInput").value.trim();
+      const result = document.getElementById("suburbResult");
+      if (!value) {
+        result.textContent = "Please enter a suburb or postcode to check coverage.";
+        return;
+      }
+      result.textContent = "Covered: Same-day electrical quotes in " + value + ".";
+    }
+  </script>
+</body>
+</html>
