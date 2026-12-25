@@ -305,6 +305,27 @@
       text-decoration: none;
       margin-left: 4px;
     }
+    .bottom-home-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0 22px;
+    }
+
+    .bottom-home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 160px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      color: var(--gold-bright);
+      border: 1.5px solid var(--border-gold);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
   </style>
 </head>
 <body>
@@ -316,8 +337,6 @@
       </a>
       <nav class="nav-actions" aria-label="Primary navigation">
         <a class="nav-pill" href="index.html">Home</a>
-        <a class="nav-pill" href="pricingfees.html">Pricing</a>
-        <a class="nav-pill" href="product.html">Sourcing</a>
       </nav>
     </header>
 
@@ -435,6 +454,9 @@
       <button type="submit" class="submit-btn">Submit</button>
       <div id="statusNote" class="status-note" role="status" aria-live="polite"></div>
     </form>
+    <div class="bottom-home-wrap">
+      <a class="bottom-home-btn" href="index.html">Home</a>
+    </div>
 
     <footer class="site-footer">
       <div><strong>Job Seeker VIC</strong></div>
