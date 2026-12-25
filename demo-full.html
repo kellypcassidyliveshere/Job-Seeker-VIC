@@ -18,7 +18,6 @@
       --gold: #e5b84b;
       --gold-bright: #f5d27a;
       --pink: #e6267d;
-      --whatsapp: #1fa855;
       --ink: #0f2521;
       --muted: #4b5e5a;
       --white: #ffffff;
@@ -182,12 +181,7 @@
     .btn-pink {
       background: var(--pink);
       color: var(--white);
-    }
-
-    .btn-whatsapp {
-      background: var(--whatsapp);
-      color: var(--white);
-      box-shadow: 0 6px 18px rgba(31, 168, 85, 0.35);
+      box-shadow: 0 6px 18px rgba(230, 38, 125, 0.35);
     }
 
     .btn-outline-white {
@@ -411,32 +405,26 @@
     }
 
     /* Quote CTA Strip */
-    .whatsapp-cta-box {
+    .quote-cta-box {
       background: var(--dark-teal);
       color: var(--white);
-      border: 2px solid var(--whatsapp);
+      border: 2px solid var(--pink);
       border-radius: 20px;
       padding: 24px 20px;
       text-align: center;
     }
 
-    .whatsapp-cta-box h2 {
+    .quote-cta-box h2 {
       font-size: 1.55rem;
       color: var(--yellow);
       margin-bottom: 8px;
       font-weight: 800;
     }
 
-    .whatsapp-cta-box p {
+    .quote-cta-box p {
       color: #dce9e6;
       font-size: 0.96rem;
       margin-bottom: 16px;
-    }
-
-    .cta-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
     }
 
     /* Reviews Carousel (4 examples) */
@@ -641,14 +629,13 @@
       Clear service pricing, local suburb checks, launch discounts, verified reviews, and direct WhatsApp quotes for jobs you need done.
     </p>
     <div class="hero-buttons">
-      <a class="btn btn-pink" href="#whatsapp-quote">Get An Instant Quote &rarr;</a>
       <a
-        class="btn btn-whatsapp"
-        href="https://wa.me/61400000000?text=Hi%20SparkLine%20VIC%2C%20I%27d%20like%20a%20quote%20for%20an%20electrical%20job."
+        class="btn btn-pink"
+        href="https://wa.me/61400000000?text=Hi%20SparkLine%20VIC%2C%20I%27d%20like%20an%20instant%20quote%20for%20an%20electrical%20job."
         target="_blank"
         rel="noopener noreferrer"
       >
-        WhatsApp Button
+        Get An Instant Quote (WhatsApp) &rarr;
       </a>
       <a class="btn btn-outline-white" href="tel:0400000000">Call us now &rarr;</a>
     </div>
@@ -728,30 +715,20 @@
       </div>
     </section>
 
-    <!-- Get An Instant Quote + WhatsApp Button Below -->
-    <section id="whatsapp-quote" class="whatsapp-cta-box" aria-label="Request a quote on WhatsApp">
+    <!-- Quote CTA Strip -->
+    <section id="whatsapp-quote" class="quote-cta-box" aria-label="Request a quote on WhatsApp">
       <h2>Get An Instant Quote</h2>
       <p>
         Send your suburb, job details, or a quick photo straight to WhatsApp for a fast response.
       </p>
-      <div class="cta-stack">
-        <a
-          class="btn btn-full btn-pink"
-          href="https://wa.me/61400000000?text=Hi%20SparkLine%20VIC%2C%20I%27d%20like%20an%20instant%20quote%20for%20a%20job%20in%20Ascot%20Vale%2C%203032."
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Get An Instant Quote &rarr;
-        </a>
-        <a
-          class="btn btn-full btn-whatsapp"
-          href="https://wa.me/61400000000?text=Hi%20SparkLine%20VIC%2C%20I%27m%20opening%20WhatsApp%20to%20ask%20for%20quotes%20on%20jobs%20I%20need%20done."
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          WhatsApp Button
-        </a>
-      </div>
+      <a
+        class="btn btn-full btn-pink"
+        href="https://wa.me/61400000000?text=Hi%20SparkLine%20VIC%2C%20I%27d%20like%20an%20instant%20quote%20for%20a%20job%20in%20Ascot%20Vale%2C%203032."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Get An Instant Quote (WhatsApp) &rarr;
+      </a>
     </section>
 
     <!-- Reviews Carousel (4 examples) -->
