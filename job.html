@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Seeker — Job Seeker VIC</title>
+
+  <meta name="description" content="Hands-on help for Victorians navigating job transitions, paperwork hurdles, and practical skill-building." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jobseekervic.online/job.html" />
+  <meta property="og:site_name" content="Job Seeker VIC" />
+  <meta property="og:title" content="Job Seeker — Job Seeker VIC (Work.Play.Connect)" />
+  <meta property="og:description" content="Resumes, job matching, admin & compliance navigation, and internal ambassador pathways." />
+  <meta property="og:image" content="https://jobseekervic.online/jsv.logo.transparent.png" />
+
+  <style>
+    :root {
+      --bg-dark: #07090d;
+      --gold: #e5b84b;
+      --gold-bright: #f5d27a;
+      --blue: #2358e6;
+      --blue-glow: rgba(35, 88, 230, 0.35);
+      --text-main: #f4f6fa;
+      --text-muted: #c6ccd6;
+      --banner-height: 54px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(28, 92, 224, 0.34), transparent 45%),
+        radial-gradient(circle at 82% 18%, rgba(212, 162, 52, 0.24), transparent 48%),
+        var(--bg-dark);
+      padding-bottom: calc(var(--banner-height) + 24px);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 24px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-link {
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .brand-mini img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 5vw, 2.1rem);
+      color: var(--gold-bright);
+      letter-spacing: 0.01em;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .panel {
+      border-radius: 18px;
+      padding: 22px;
+      background: linear-gradient(145deg, rgba(16, 22, 36, 0.94), rgba(9, 12, 18, 0.97));
+      border: 1.5px solid rgba(229, 184, 75, 0.75);
+      box-shadow:
+        0 0 20px rgba(229, 184, 75, 0.14),
+        inset 0 0 24px rgba(35, 88, 230, 0.12);
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 1.02rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .feature-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .feature-title {
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .cta-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 24px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #0b0d12;
+      background: linear-gradient(180deg, #f3f5f8 0%, #dbe1ea 100%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .footer-meta {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .fb-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .fb-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(16, 22, 36, 0.9);
+      border: 1.5px solid rgba(229, 184, 75, 0.75);
+      color: var(--gold-bright);
+      text-decoration: none;
+    }
+
+    /* Sticky bottom banner across all pages */
+    .profit-banner {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      min-height: var(--banner-height);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      text-align: center;
+      background: linear-gradient(90deg, #c9962c 0%, #f2cf75 50%, #c9962c 100%);
+      color: #0b0d12;
+      font-weight: 700;
+      font-size: clamp(0.95rem, 3.6vw, 1.12rem);
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .profit-banner a {
+      color: #0b0d12;
+      text-decoration: none;
+      margin-left: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="top-bar">
+      <a class="back-link" href="index.html">&larr; Home</a>
+      <div class="brand-mini">
+        <img src="jsv.logo.transparent.png" alt="JSV logo" />
+        <span>Job Seeker VIC</span>
+      </div>
+    </div>
+
+    <h1>Job Seeker</h1>
+
+    <p class="lead">
+      Hands-on help for Victorians navigating job transitions, paperwork hurdles, and practical skill-building.
+    </p>
+
+    <section class="panel" aria-label="Job Seeker supports">
+      <ul class="feature-list">
+        <li>
+          <span class="feature-title">Employment Readiness:</span> Resumes, applications, interview prep, and candidate matching across logistics, warehousing, construction, scaffolding, and commercial roles.
+        </li>
+        <li>
+          <span class="feature-title">Admin &amp; Compliance Navigation:</span> Help with government/workplace forms, ABN/ASIC business name basics, and tickets/checks (White Card, RSA, Food Safety, Forklift, WWCC, NDIS Worker Screening).
+        </li>
+        <li>
+          <span class="feature-title">Become an Ambassador:</span> Build real-world experience through community outreach and peer support—with priority consideration for work within Job Seeker VIC as positions arise.
+        </li>
+      </ul>
+    </section>
+
+    <a class="cta-btn" href="business.html">Explore Small Business Setup &rarr;</a>
+
+    <div class="footer-meta">
+      <div>Job Seeker VIC</div>
+      <div>ABN: 46 262 068 489</div>
+    </div>
+
+    <div class="fb-wrap">
+      <a class="fb-link" href="https://www.fb.com/jobseekervic" target="_blank" rel="noopener noreferrer" aria-label="Job Seeker VIC on Facebook">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H6v3.2h2.9V22h4.6z" />
+        </svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="profit-banner">
+    10% profits fund <a href="https://thefoundationproject.online" target="_blank" rel="noopener noreferrer">thefoundationproject.online</a>
+  </footer>
+</body>
+</html>

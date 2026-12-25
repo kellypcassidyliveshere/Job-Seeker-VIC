@@ -1,354 +1,287 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Job Seeker VIC | Work.Play.Connect</title>
+  <title>Job Seeker VIC — Work.Play.Connect</title>
 
-  <!-- Browser tab icon (favicon) -->
-  <link rel="icon" type="image/jpeg" href="/jsv.logo.jpg" />
-  <link rel="apple-touch-icon" href="/jsv.logo.jpg" />
+  <!-- Primary Meta Tags -->
+  <meta name="description" content="Work.Play.Connect — Job Seeker support, Business Setup & Product Sourcing in Victoria. 10% profits fund thefoundationproject.online." />
 
-  <!-- Link preview meta tags (Facebook, LinkedIn, iMessage, WhatsApp, Discord, etc.) -->
+  <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Job Seeker Vic" />
-  <meta property="og:description" content="Work.Play.Connect" />
-<meta property="og:image" content="https://jobseekervic.online/jsv.logo.jpg" />
-  <!-- X / Twitter card preview -->
+  <meta property="og:url" content="https://jobseekervic.online/" />
+  <meta property="og:site_name" content="Job Seeker VIC" />
+  <meta property="og:title" content="Job Seeker VIC — Work.Play.Connect" />
+  <meta property="og:description" content="Work.Play.Connect — Resumes, job matching, career pathway advice, business setup & factory-direct product sourcing." />
+  <meta property="og:image" content="https://jobseekervic.online/jsv.logo.transparent.png" />
+
+  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Job Seeker Vic" />
-  <meta name="twitter:description" content="Work.Play.Connect" />
-  <meta name="twitter:image" content="https://jobseekervic.online/jsv.logo.jpg" />
+  <meta name="twitter:url" content="https://jobseekervic.online/" />
+  <meta name="twitter:title" content="Job Seeker VIC — Work.Play.Connect" />
+  <meta name="twitter:description" content="Work.Play.Connect — Resumes, job matching, career pathway advice, business setup & factory-direct product sourcing." />
+  <meta name="twitter:image" content="https://jobseekervic.online/jsv.logo.transparent.png" />
 
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --black: #050507;
-      --surface: #0c0d10;
-      --card: #111318;
-      --card-top: #1a1d24;
-      --silver-bright: #f1f5f9;
-      --silver: #cbd5e1;
-      --silver-dim: #94a3b8;
-      --silver-line: rgba(203, 213, 225, 0.24);
-      --gold: #eab308;
-      --gold-bright: #fde047;
-      --gold-warm: #f59e0b;
-      --gold-glow: rgba(234, 179, 8, 0.22);
-      --font-display: "Fredoka", "Arial Rounded MT Bold", system-ui, sans-serif;
-      --font-body: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --bg-dark: #07090d;
+      --gold: #e5b84b;
+      --gold-bright: #f5d27a;
+      --blue: #2358e6;
+      --blue-glow: rgba(35, 88, 230, 0.35);
+      --text-main: #f4f6fa;
+      --text-muted: #c6ccd6;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      font-family: var(--font-body);
-      background:
-        radial-gradient(circle at top center, rgba(203, 213, 225, 0.08), transparent 48%),
-        radial-gradient(circle at bottom center, rgba(234, 179, 8, 0.07), transparent 55%),
-        var(--black);
-      color: var(--silver-bright);
-      line-height: 1.55;
       min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(28, 92, 224, 0.34), transparent 45%),
+        radial-gradient(circle at 82% 18%, rgba(212, 162, 52, 0.24), transparent 48%),
+        radial-gradient(circle at 50% 34%, rgba(255, 255, 255, 0.04), transparent 60%),
+        var(--bg-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
     }
 
-    a { color: inherit; text-decoration: none; }
-
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 26px 20px 44px;
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 50% 18%, transparent 120px, rgba(229, 184, 75, 0.09) 121px, transparent 123px),
+        radial-gradient(circle at 50% 18%, transparent 210px, rgba(229, 184, 75, 0.07) 211px, transparent 213px),
+        radial-gradient(circle at 50% 18%, transparent 310px, rgba(229, 184, 75, 0.06) 311px, transparent 313px);
+      z-index: 0;
     }
 
-    /* Enlarged & Centred Top Title (~2x description size) */
-    .top-brand {
-      text-align: center;
-      padding-bottom: 20px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--silver-line);
+    .container {
       position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      padding: 28px 20px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    .top-brand::after {
-      content: "";
+    .logo-wrap {
+      width: 240px;
+      max-width: 72vw;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.75));
+    }
+
+    .logo-wrap img {
       display: block;
-      width: 96px;
-      height: 2px;
-      margin: 12px auto 0;
-      background: linear-gradient(90deg, transparent, var(--silver), var(--gold-bright), var(--silver), transparent);
-    }
-
-    .top-brand a {
-      font-family: var(--font-display);
-      display: inline-block;
-      font-size: clamp(2rem, 8.8vw, 3rem);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      line-height: 1.08;
-      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-warm) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 10px rgba(234, 179, 8, 0.18));
-    }
-
-    /* Heading & Description */
-    .hero {
-      text-align: center;
-      margin-bottom: 28px;
+      width: 100%;
+      height: auto;
     }
 
     h1 {
-      font-family: var(--font-display);
-      font-size: clamp(1.48rem, 5vw, 2.05rem);
+      font-size: clamp(1.35rem, 4.5vw, 1.75rem);
       font-weight: 700;
-      line-height: 1.22;
-      margin-bottom: 10px;
-      color: var(--silver-bright);
+      color: var(--gold-bright);
+      text-align: center;
+      margin: 8px 0 22px;
+      letter-spacing: 0.01em;
     }
 
-    .lead {
-      color: var(--silver);
-      font-size: 0.96rem;
-      max-width: 600px;
-      margin: 0 auto;
+    .cards {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
 
-    .lead strong {
-      color: var(--silver-bright);
-      border-bottom: 1px solid rgba(203, 213, 225, 0.35);
-    }
-
-    /* Space Buttons Below Heading */
-    .btn-stack {
-      display: grid;
-      gap: 15px;
-    }
-
-    .space-btn {
+    .card {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      width: 100%;
-      text-align: left;
-      background: linear-gradient(165deg, var(--card-top) 0%, var(--card) 55%, var(--surface) 100%);
-      border: 1px solid rgba(203, 213, 225, 0.3);
-      border-bottom: 4px solid var(--gold);
+      text-decoration: none;
+      color: var(--text-main);
+      padding: 20px 22px;
       border-radius: 16px;
-      padding: 18px 20px;
+      background: linear-gradient(145deg, rgba(16, 22, 36, 0.92), rgba(9, 12, 18, 0.95));
+      border: 1.5px solid rgba(229, 184, 75, 0.72);
       box-shadow:
-        0 8px 22px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+        0 0 18px rgba(229, 184, 75, 0.14),
+        inset 0 0 22px rgba(35, 88, 230, 0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
-    .space-btn:hover,
-    .space-btn:active {
+    .card:hover {
       transform: translateY(-2px);
       border-color: var(--gold-bright);
       box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.78),
-        0 0 18px var(--gold-glow),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        0 0 24px rgba(229, 184, 75, 0.28),
+        0 0 26px var(--blue-glow);
     }
 
-    .space-title {
-      font-family: var(--font-display);
-      display: block;
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .card-sub {
+      font-size: 1rem;
+      line-height: 1.35;
+      color: var(--text-main);
+    }
+
+    .card-arrow {
+      font-size: 1.5rem;
+      color: var(--gold-bright);
+      flex-shrink: 0;
+    }
+
+    .cta-btn {
+      margin-top: 28px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 24px;
+      border-radius: 999px;
+      text-decoration: none;
       font-size: 1.2rem;
       font-weight: 700;
-      color: var(--gold-bright);
-      letter-spacing: 0.01em;
-      margin-bottom: 4px;
+      color: #ffffff;
+      background: linear-gradient(180deg, #2d6bff 0%, #1d4ed8 100%);
+      border: 1.5px solid rgba(147, 197, 253, 0.55);
+      box-shadow: 0 8px 26px rgba(35, 88, 230, 0.5);
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
 
-    .space-sub {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--silver);
+    .cta-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
     }
 
-    .arrow {
-      font-family: var(--font-display);
-      flex-shrink: 0;
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--silver-bright);
-      padding-left: 6px;
-    }
-
-    .space-btn:hover .arrow,
-    .space-btn:active .arrow {
-      color: var(--gold-bright);
-    }
-
-    footer {
-      margin-top: 34px;
-      padding-top: 16px;
-      border-top: 1px solid var(--silver-line);
+    .footer-meta {
+      margin-top: 24px;
       text-align: center;
-      font-size: 0.8rem;
-      color: var(--silver-dim);
-      letter-spacing: 0.02em;
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.5;
     }
 
+    .social-row {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .fb-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(16, 22, 36, 0.9);
+      border: 1.5px solid rgba(229, 184, 75, 0.75);
+      color: var(--gold-bright);
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .fb-link:hover {
+      transform: scale(1.06);
+      background: rgba(35, 88, 230, 0.35);
+    }
+
+    .profit-banner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      margin-top: 22px;
+      padding: 13px 16px;
+      text-align: center;
+      background: linear-gradient(90deg, #c9962c 0%, #f2cf75 50%, #c9962c 100%);
+      color: #0b0d12;
+      font-weight: 700;
+      font-size: clamp(0.95rem, 3.6vw, 1.15rem);
+    }
+
+    .profit-banner a {
+      color: #0b0d12;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-<header class="top-brand">
-  <a href="index.html">
-    <img src="/jsv.logo.jpg" alt="Job Seeker VIC" style="max-width: 220px; width: 100%; height: auto; display: inline-block;" />
-  </a>
-</header>
+  <div class="grid-bg" aria-hidden="true"></div>
 
-    <main>
-      <section class="hero">
-          <p class="lead">
-          Choose a space below to get started.
-        </p>
-      </section>
-<nav class="btn-stack" aria-label="Job Seeker VIC Spaces">
-  <a href="business-setup.html" class="space-card">
-    <div class="space-card__content">
-      <h3 class="space-card__title">Business Setup &amp; Launchpad</h3>
-      <p class="space-card__desc">
-        Google Business, mobile websites, QR promo packs &amp; SOPs
-      </p>
+  <main class="container">
+    <div class="logo-wrap">
+      <img src="jsv.logo.transparent.png" alt="Job Seeker VIC — Work.Play.Connect" />
     </div>
-    <span class="space-card__arrow" aria-hidden="true">&rarr;</span>
-  </a>
 
-  <a href="workforce-support.html" class="space-card">
-    <div class="space-card__content">
-      <h3 class="space-card__title">Community Support &amp; Workforce Pathways</h3>
-      <p class="space-card__desc">
-        Resumes, job matching, tickets/checks &amp; daily stability
-      </p>
+    <h1>Choose a space below to get started.</h1>
+
+    <nav class="cards" aria-label="Primary spaces">
+      <a class="card" href="job.html">
+        <div>
+          <div class="card-title">Job Seeker</div>
+          <div class="card-sub">Resumes, job matching &amp; career pathway advice</div>
+        </div>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <a class="card" href="business.html">
+        <div>
+          <div class="card-title">Business Setup</div>
+          <div class="card-sub">Google Business, mobile websites, QR promo packs &amp; SOPs</div>
+        </div>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <a class="card" href="product.html">
+        <div>
+          <div class="card-title">Product Sourcing</div>
+          <div class="card-sub">Factory-direct stock and verified suppliers at wholesale prices for new businesses</div>
+        </div>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </nav>
+
+    <a class="cta-btn" href="join.html">Join New Member &rarr;</a>
+
+    <div class="footer-meta">
+      <div>Job Seeker VIC</div>
+      <div>ABN: 46 262 068 489</div>
     </div>
-    <span class="space-card__arrow" aria-hidden="true">&rarr;</span>
-  </a>
 
-  <a href="product-sourcing.html" class="space-card">
-    <div class="space-card__content">
-      <h3 class="space-card__title">Product Sourcing</h3>
-      <p class="space-card__desc">
-        Factory-direct stock and verified suppliers at wholesale prices for new businesses
-      </p>
+    <div class="social-row">
+      <a class="fb-link" href="https://www.fb.com/jobseekervic" target="_blank" rel="noopener noreferrer" aria-label="Job Seeker VIC on Facebook">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H6v3.2h2.9V22h4.6z" />
+        </svg>
+      </a>
     </div>
-    <span class="space-card__arrow" aria-hidden="true">&rarr;</span>
-  </a>
-</nav>
+  </main>
 
-<style>
-  .btn-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .space-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    background-color: #141518;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-bottom: 3px solid #eab308;
-    border-radius: 16px;
-    padding: 20px 22px;
-    text-decoration: none;
-    color: #ffffff;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-  }
-
-  .space-card:hover {
-    background-color: #1a1c20;
-    border-color: rgba(255, 255, 255, 0.16);
-    border-bottom-color: #facc15;
-    transform: translateY(-1px);
-  }
-
-  .space-card__content {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .space-card__title {
-    margin: 0;
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.25;
-    color: #facc15;
-  }
-
-  .space-card__desc {
-    margin: 0;
-    font-size: 0.975rem;
-    line-height: 1.45;
-    color: #d1d5db;
-  }
-
-  .space-card__arrow {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: #f3f4f6;
-    flex-shrink: 0;
-  }
-</style>
-      </nav>
-    </main>
-<div style="margin: 22px 0 18px; text-align: center;">
-  <a href="new-member.html" style="display: block; background: #1d4ed8; color: #ffffff; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 1.02rem; font-weight: 700; padding: 14px 18px; border-radius: 12px; text-decoration: none; box-shadow: 0 6px 16px rgba(29, 78, 216, 0.28); border-bottom: 3px solid #1e3a8a;">
-    Join New Member →
-  </a>
-</div>
-
-<footer>
-  Job Seeker VIC <br> ABN: 46 262 068 489 <br> Melbourne, VIC
-  <div style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 15px;">
-    <!-- WhatsApp Button -->
-    <a href="https://wa.me/61434195228" target="_blank" rel="noopener noreferrer" aria-label="Chat with Job Seeker VIC on WhatsApp" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #25D366; color: #ffffff; text-decoration: none; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);">
-      <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-      </svg>
-    </a>
-
-    <!-- Facebook Button -->
-    <a href="https://www.fb.com/jobseekervic" target="_blank" rel="noopener noreferrer" aria-label="Job Seeker VIC on Facebook" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #1877F2; color: #ffffff; text-decoration: none; box-shadow: 0 4px 12px rgba(24, 119, 242, 0.35);">
-      <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
-      </svg>
-    </a>
-  </div>
-</footer>
-  </div>
-<div style="
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background-color: #C0C0C0;
-  color: #000000;
-  text-align: center;
-  padding: 12px 16px;
-  font-family: sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
-  z-index: 9999;
-  box-sizing: border-box;
-">
-  10% profits fund <a href="https://thefoundationproject.online" target="_blank" rel="noopener noreferrer" style="color: #000000; text-decoration: underline;">thefoundationproject.online</a>
-</div>
-
+  <footer class="profit-banner">
+    10% profits fund <a href="https://thefoundationproject.online" target="_blank" rel="noopener noreferrer">thefoundationproject.online</a>
+  </footer>
 </body>
 </html>
-
