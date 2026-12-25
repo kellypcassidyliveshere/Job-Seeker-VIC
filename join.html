@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/jsv.logo.transparent.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/jsv.logo.transparent.png" />
+  <link rel="apple-touch-icon" href="/jsv.logo.transparent.png" />
+  <title>Join — Job Seeker VIC</title>
+
+  <style>
+    :root {
+      --bg-dark: #06080d;
+      --bg-card: #0c1220;
+      --bg-card-alt: #10192d;
+      --gold: #e5b84b;
+      --gold-bright: #f5d27a;
+      --blue: #2563eb;
+      --blue-bright: #3b82f6;
+      --text-main: #f3f6fb;
+      --text-muted: #b8c4d8;
+      --border-gold: rgba(229, 184, 75, 0.48);
+      --banner-height: 54px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #101a33 0%, var(--bg-dark) 58%);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: calc(var(--banner-height) + 28px);
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 20px 18px 36px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(229, 184, 75, 0.25);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .brand-link img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(229, 184, 75, 0.45);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 2.55rem);
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Mode Selector Buttons */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .mode-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-gold);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(180deg, var(--blue-bright) 0%, var(--blue) 100%);
+      border-color: var(--gold-bright);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    /* Form Card */
+    .form-card {
+      background: linear-gradient(180deg, var(--bg-card-alt) 0%, var(--bg-card) 100%);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      margin-bottom: 24px;
+    }
+
+    .form-header {
+      margin-bottom: 18px;
+    }
+
+    .form-header h2 {
+      color: var(--gold-bright);
+      font-size: 1.38rem;
+      margin-bottom: 6px;
+    }
+
+    .form-header p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel.active {
+      display: flex;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(229, 184, 75, 0.35);
+      background: #070b13;
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-family: inherit;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .checkbox-field {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(229, 184, 75, 0.08);
+      border: 1px solid rgba(229, 184, 75, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      cursor: pointer;
+    }
+
+    .checkbox-field input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 15px 22px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+      color: #080c14;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(229, 184, 75, 0.28);
+    }
+
+    .status-note {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--gold-bright);
+      text-align: center;
+      min-height: 20px;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .site-footer strong {
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .fb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: #1877f2;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.25rem;
+      border: 1.5px solid var(--gold);
+      margin-top: 4px;
+    }
+
+    /* Sticky Bottom Gold Banner */
+    .profit-banner {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      min-height: var(--banner-height);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      text-align: center;
+      background: linear-gradient(90deg, #c9962c 0%, #f2cf75 50%, #c9962c 100%);
+      color: #0b0d12;
+      font-weight: 700;
+      font-size: clamp(0.95rem, 3.6vw, 1.12rem);
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .profit-banner a {
+      color: #0b0d12;
+      text-decoration: none;
+      margin-left: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand-link" href="index.html">
+        <img src="/jsv.logo.transparent.png" alt="Job Seeker VIC logo" />
+        <span>Job Seeker VIC</span>
+      </a>
+      <nav class="nav-actions" aria-label="Primary navigation">
+        <a class="nav-pill" href="index.html">Home</a>
+        <a class="nav-pill" href="pricingfees.html">Pricing</a>
+        <a class="nav-pill" href="product.html">Sourcing</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Join Job Seeker VIC</h1>
+      <p>Choose your pathway below and send your details straight to info@jobseekervic.online.</p>
+    </section>
+
+    <div class="mode-switcher" role="tablist" aria-label="Join pathways">
+      <button type="button" class="mode-btn active" data-mode="jobseeker" onclick="switchMode('jobseeker')">
+        Join as a Job Seeker
+      </button>
+      <button type="button" class="mode-btn" data-mode="business" onclick="switchMode('business')">
+        Join as a Business Owner
+      </button>
+      <button type="button" class="mode-btn" data-mode="newbusiness" onclick="switchMode('newbusiness')">
+        Join as a New Business
+      </button>
+    </div>
+
+    <form id="joinForm" class="form-card" onsubmit="handleSubmit(event)">
+      <div class="form-header">
+        <h2 id="panelTitle">Job Seeker Details</h2>
+        <p id="panelSubtitle">Tell us what roles you're targeting, your qualifications, and transport availability.</p>
+      </div>
+
+      <!-- 1. Job Seeker -->
+      <div id="panel-jobseeker" class="panel active">
+        <div class="field">
+          <label for="jsName">Name</label>
+          <input id="jsName" name="name" type="text" placeholder="Your full name" required />
+        </div>
+        <div class="field">
+          <label for="jsNumber">Number</label>
+          <input id="jsNumber" name="number" type="tel" placeholder="0400 000 000" required />
+        </div>
+        <div class="field">
+          <label for="jsEmail">Email</label>
+          <input id="jsEmail" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="jsPosition">Desired Position</label>
+          <input id="jsPosition" name="desired_position" type="text" placeholder="e.g. Logistics Coordinator, Barista, Admin" required />
+        </div>
+        <div class="field">
+          <label for="jsCerts">Certificates / Qualification</label>
+          <input id="jsCerts" name="certificates" type="text" placeholder="e.g. RSA, White Card, Forklift, Google AI Essentials" />
+        </div>
+        <div class="field">
+          <label for="jsTransport">Transport</label>
+          <input id="jsTransport" name="transport" type="text" placeholder="e.g. Own car & licence, Public transport" />
+        </div>
+      </div>
+
+      <!-- 2. Business Owner -->
+      <div id="panel-business" class="panel">
+        <div class="field">
+          <label for="boPackage">Which package were you interested in?</label>
+          <select id="boPackage" name="package">
+            <option value="Basic">Basic</option>
+            <option value="Full">Full</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="boName">Name</label>
+          <input id="boName" name="name" type="text" placeholder="Your full name" />
+        </div>
+        <div class="field">
+          <label for="boNumber">Contact Number</label>
+          <input id="boNumber" name="contact_number" type="tel" placeholder="0400 000 000" />
+        </div>
+        <div class="field">
+          <label for="boEmail">Email</label>
+          <input id="boEmail" name="email" type="email" placeholder="you@business.com" />
+        </div>
+        <div class="field">
+          <label for="boTime">Best time to contact</label>
+          <input id="boTime" name="best_time" type="text" placeholder="e.g. Weekdays after 2pm" />
+        </div>
+        <div class="field">
+          <label for="boMethod">Which method?</label>
+          <select id="boMethod" name="contact_method">
+            <option value="Phone Call">Phone Call</option>
+            <option value="SMS / Text">SMS / Text</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Email">Email</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 3. New Business -->
+      <div id="panel-newbusiness" class="panel">
+        <label class="checkbox-field">
+          <input id="nbSourcing" name="product_sourcing" type="checkbox" checked />
+          <span>Product Sourcing?</span>
+        </label>
+        <div class="field">
+          <label for="nbItems">Items you need</label>
+          <textarea
+            id="nbItems"
+            name="items_needed"
+            placeholder="List items you need in the box below and we'll get back to you with a quote on cost..."
+          ></textarea>
+        </div>
+        <div class="field">
+          <label for="nbName">Name</label>
+          <input id="nbName" name="name" type="text" placeholder="Your full name" />
+        </div>
+        <div class="field">
+          <label for="nbContact">Contact Number or Email</label>
+          <input id="nbContact" name="contact" type="text" placeholder="0400 000 000 or you@example.com" />
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit</button>
+      <div id="statusNote" class="status-note" role="status" aria-live="polite"></div>
+    </form>
+
+    <footer class="site-footer">
+      <div><strong>Job Seeker VIC</strong></div>
+      <div>ABN: 46 262 068 489</div>
+      <a
+        class="fb-btn"
+        href="https://www.fb.com/jobseekervic"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Job Seeker VIC on Facebook"
+      >
+        f
+      </a>
+    </footer>
+  </div>
+
+  <footer class="profit-banner">
+    10% profits fund <a href="https://thefoundationproject.online" target="_blank" rel="noopener noreferrer">thefoundationproject.online</a>
+  </footer>
+
+  <script>
+    let currentMode = "jobseeker";
+
+    const modeMeta = {
+      jobseeker: {
+        title: "Job Seeker Details",
+        subtitle: "Tell us what roles you're targeting, your qualifications, and transport availability."
+      },
+      business: {
+        title: "Business Owner Enquiry",
+        subtitle: "Select your package interest and let us know when and how to reach you."
+      },
+      newbusiness: {
+        title: "New Business & Sourcing",
+        subtitle: "List items you need in the box below and we'll get back to you with a quote on cost."
+      }
+    };
+
+    function switchMode(mode) {
+      currentMode = mode;
+
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+      });
+
+      document.querySelectorAll(".panel").forEach((panel) => {
+        panel.classList.remove("active");
+      });
+
+      const activePanel = document.getElementById("panel-" + mode);
+      activePanel.classList.add("active");
+
+      // Move required attribute to the visible panel's core inputs
+      document.querySelectorAll(".panel input, .panel select, .panel textarea").forEach((el) => {
+        el.required = false;
+      });
+      if (mode === "jobseeker") {
+        document.getElementById("jsName").required = true;
+        document.getElementById("jsNumber").required = true;
+        document.getElementById("jsEmail").required = true;
+        document.getElementById("jsPosition").required = true;
+      } else if (mode === "business") {
+        document.getElementById("boName").required = true;
+        document.getElementById("boNumber").required = true;
+        document.getElementById("boEmail").required = true;
+      } else if (mode === "newbusiness") {
+        document.getElementById("nbItems").required = true;
+        document.getElementById("nbContact").required = true;
+      }
+
+      document.getElementById("panelTitle").textContent = modeMeta[mode].title;
+      document.getElementById("panelSubtitle").textContent = modeMeta[mode].subtitle;
+      document.getElementById("statusNote").textContent = "";
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+
+      let subject = "";
+      let lines = [];
+
+      if (currentMode === "jobseeker") {
+        subject = "Job Seeker VIC — Join as a Job Seeker";
+        lines = [
+          "Mode: Join as a Job Seeker",
+          "Name: " + document.getElementById("jsName").value.trim(),
+          "Number: " + document.getElementById("jsNumber").value.trim(),
+          "Email: " + document.getElementById("jsEmail").value.trim(),
+          "Desired Position: " + document.getElementById("jsPosition").value.trim(),
+          "Certificates / Qualification: " + document.getElementById("jsCerts").value.trim(),
+          "Transport: " + document.getElementById("jsTransport").value.trim()
+        ];
+      } else if (currentMode === "business") {
+        subject = "Job Seeker VIC — Join as a Business Owner";
+        lines = [
+          "Mode: Join as a Business Owner",
+          "Package Interest: " + document.getElementById("boPackage").value,
+          "Name: " + document.getElementById("boName").value.trim(),
+          "Contact Number: " + document.getElementById("boNumber").value.trim(),
+          "Email: " + document.getElementById("boEmail").value.trim(),
+          "Best Time to Contact: " + document.getElementById("boTime").value.trim(),
+          "Contact Method: " + document.getElementById("boMethod").value
+        ];
+      } else {
+        subject = "Job Seeker VIC — Join as a New Business / Product Sourcing";
+        lines = [
+          "Mode: Join as a New Business",
+          "Product Sourcing: " + (document.getElementById("nbSourcing").checked ? "Yes" : "No"),
+          "Name: " + document.getElementById("nbName").value.trim(),
+          "Contact: " + document.getElementById("nbContact").value.trim(),
+          "Items Needed:",
+          document.getElementById("nbItems").value.trim()
+        ];
+      }
+
+      const bodyText = lines.join("\n");
+      const mailtoUrl =
+        "mailto:info@jobseekervic.online?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(bodyText);
+
+      const statusEl = document.getElementById("statusNote");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(subject + "\n\n" + bodyText).catch(() => {});
+      }
+      statusEl.textContent =
+        "Opening your email app to info@jobseekervic.online (summary also copied to clipboard).";
+
+      window.location.href = mailtoUrl;
+    }
+  </script>
+</body>
+</html>
