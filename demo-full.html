@@ -18,6 +18,7 @@
       --gold: #e5b84b;
       --gold-bright: #f5d27a;
       --pink: #e6267d;
+      --whatsapp: #1fa855;
       --ink: #0f2521;
       --muted: #4b5e5a;
       --white: #ffffff;
@@ -183,21 +184,16 @@
       color: var(--white);
     }
 
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: var(--white);
+      box-shadow: 0 6px 18px rgba(31, 168, 85, 0.35);
+    }
+
     .btn-outline-white {
       background: transparent;
       color: var(--white);
       border: 2px solid var(--white);
-    }
-
-    .btn-dark {
-      background: var(--dark-teal);
-      color: var(--white);
-    }
-
-    .btn-white {
-      background: var(--white);
-      color: var(--dark-teal);
-      border: 2px solid var(--dark-teal);
     }
 
     /* Image Section Below Hero */
@@ -222,6 +218,56 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
+    }
+
+    /* 4 Services Under Image */
+    .services-box h2 {
+      font-size: 1.5rem;
+      color: var(--dark-teal);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .services-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 16px;
+      border-left: 5px solid var(--teal);
+      padding: 16px 18px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .service-top h3 {
+      font-size: 1.08rem;
+      color: var(--dark-teal);
+    }
+
+    .price-pill {
+      background: var(--yellow);
+      color: var(--dark-teal);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .service-card p {
+      font-size: 0.94rem;
+      color: var(--muted);
     }
 
     /* Suburb Search */
@@ -364,55 +410,33 @@
       cursor: pointer;
     }
 
-    /* Instant Quote Section */
-    .quote-card {
-      background: #fcef87;
+    /* Quote CTA Strip */
+    .whatsapp-cta-box {
+      background: var(--dark-teal);
+      color: var(--white);
+      border: 2px solid var(--whatsapp);
       border-radius: 20px;
-      padding: 26px 20px;
+      padding: 24px 20px;
       text-align: center;
     }
 
-    .quote-card h2 {
-      color: var(--dark-teal);
-      font-size: 1.6rem;
+    .whatsapp-cta-box h2 {
+      font-size: 1.55rem;
+      color: var(--yellow);
       margin-bottom: 8px;
       font-weight: 800;
     }
 
-    .quote-card p {
-      color: var(--ink);
+    .whatsapp-cta-box p {
+      color: #dce9e6;
       font-size: 0.96rem;
       margin-bottom: 16px;
     }
 
-    .quote-form {
+    .cta-stack {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      text-align: left;
-      margin-bottom: 14px;
-    }
-
-    .quote-form select,
-    .quote-form input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 2px solid var(--dark-teal);
-      background: var(--white);
-      color: var(--dark-teal);
-      font-size: 0.98rem;
-    }
-
-    .quote-estimate {
-      background: var(--white);
-      border-left: 5px solid var(--dark-teal);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-      color: var(--dark-teal);
-      font-weight: 700;
-      text-align: left;
     }
 
     /* Reviews Carousel (4 examples) */
@@ -516,17 +540,19 @@
       transform: scale(1.2);
     }
 
-    /* FAQ Section Under Reviews */
+    /* FAQ Section Under Reviews (Mainly Dark + White Text) */
     .faq-box {
-      background: var(--white);
+      background: #0d1218;
+      color: var(--white);
+      border: 1.5px solid rgba(229, 184, 75, 0.55);
       border-radius: 20px;
       padding: 22px 20px;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
     }
 
     .faq-box h2 {
       font-size: 1.45rem;
-      color: var(--dark-teal);
+      color: var(--yellow);
       margin-bottom: 14px;
       font-weight: 800;
     }
@@ -538,22 +564,22 @@
     }
 
     details {
-      background: #f7f4eb;
+      background: #161f2b;
       border-radius: 12px;
       padding: 14px 16px;
-      border: 1px solid #dfd7c3;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     summary {
       font-weight: 700;
-      color: var(--dark-teal);
+      color: var(--white);
       cursor: pointer;
       list-style: none;
     }
 
     details p {
       margin-top: 10px;
-      color: var(--muted);
+      color: #e6ecf2;
       font-size: 0.95rem;
     }
 
@@ -612,10 +638,18 @@
     <div class="eyebrow">Licensed local tradies — multi-section launchpad demo</div>
     <h1>Upfront work.<br /><span>Sorted fast.</span></h1>
     <p class="lead">
-      Instant guide quotes, local suburb checks, discount codes, verified reviews, and clear FAQs built for tradies and service businesses.
+      Clear service pricing, local suburb checks, launch discounts, verified reviews, and direct WhatsApp quotes for jobs you need done.
     </p>
     <div class="hero-buttons">
-      <a class="btn btn-pink" href="#instant-quote">Get An Instant Quote &rarr;</a>
+      <a class="btn btn-pink" href="#whatsapp-quote">Get An Instant Quote &rarr;</a>
+      <a
+        class="btn btn-whatsapp"
+        href="https://wa.me/61400000000?text=Hi%20SparkLine%20VIC%2C%20I%27d%20like%20a%20quote%20for%20an%20electrical%20job."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp Button
+      </a>
       <a class="btn btn-outline-white" href="tel:0400000000">Call us now &rarr;</a>
     </div>
   </section>
@@ -626,6 +660,44 @@
   </section>
 
   <main class="content">
+    <!-- 4 Services With Prices Under Image -->
+    <section class="services-box" aria-label="Services and guide pricing">
+      <h2>Popular Services &amp; Guide Prices</h2>
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-top">
+            <h3>Switchboard &amp; RCD Safety Upgrade</h3>
+            <span class="price-pill">$680 – $1,150</span>
+          </div>
+          <p>Replace old ceramic fuses with RCD safety switches, circuit labelling, and compliance testing.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-top">
+            <h3>LED Downlight or Powerpoint Install</h3>
+            <span class="price-pill">$180 – $320</span>
+          </div>
+          <p>Supply and fit up to 4 LED downlights or add 2 double powerpoints in standard walls.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-top">
+            <h3>Interconnected Smoke Alarm Upgrade</h3>
+            <span class="price-pill">$240 – $450</span>
+          </div>
+          <p>Supply, install, and test compliant interconnected alarms for Victorian homes and rentals.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-top">
+            <h3>EV Charger or Safety Inspection</h3>
+            <span class="price-pill">$350 – $1,450</span>
+          </div>
+          <p>Dedicated circuit load check, electrical safety report, or wallbox EV charger installation.</p>
+        </article>
+      </div>
+    </section>
+
     <!-- Suburb Search -->
     <section class="suburb-box" aria-label="Service suburb search">
       <h2>Check your service suburb</h2>
@@ -656,27 +728,30 @@
       </div>
     </section>
 
-    <!-- Get An Instant Quote -->
-    <section id="instant-quote" class="quote-card" aria-label="Instant quote calculator">
+    <!-- Get An Instant Quote + WhatsApp Button Below -->
+    <section id="whatsapp-quote" class="whatsapp-cta-box" aria-label="Request a quote on WhatsApp">
       <h2>Get An Instant Quote</h2>
-      <p>Choose your job type for an immediate guide estimate, then book by call or email.</p>
-
-      <div class="quote-form">
-        <select id="serviceSelect" aria-label="Select electrical service" onchange="updateQuote()">
-          <option value="$680 – $1,150" data-name="Switchboard & RCD Safety Upgrade">Switchboard &amp; RCD Safety Upgrade ($680 – $1,150)</option>
-          <option value="$180 – $320" data-name="LED Downlight or Powerpoint Install">LED Downlight or Powerpoint Install ($180 – $320)</option>
-          <option value="$240 – $450" data-name="Interconnected Smoke Alarm Upgrade">Interconnected Smoke Alarm Upgrade ($240 – $450)</option>
-          <option value="$950 – $1,650" data-name="Full Safety + Smoke Alarm Bundle">Full Safety + Smoke Alarm Bundle ($950 – $1,650)</option>
-        </select>
-        <input id="quoteSuburb" type="text" placeholder="Suburb or postcode (e.g. Moonee Ponds, 3039)" aria-label="Quote suburb" oninput="updateQuote()" />
+      <p>
+        Send your suburb, job details, or a quick photo straight to WhatsApp for a fast response.
+      </p>
+      <div class="cta-stack">
+        <a
+          class="btn btn-full btn-pink"
+          href="https://wa.me/61400000000?text=Hi%20SparkLine%20VIC%2C%20I%27d%20like%20an%20instant%20quote%20for%20a%20job%20in%20Ascot%20Vale%2C%203032."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Get An Instant Quote &rarr;
+        </a>
+        <a
+          class="btn btn-full btn-whatsapp"
+          href="https://wa.me/61400000000?text=Hi%20SparkLine%20VIC%2C%20I%27m%20opening%20WhatsApp%20to%20ask%20for%20quotes%20on%20jobs%20I%20need%20done."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp Button
+        </a>
       </div>
-
-      <div id="quoteEstimate" class="quote-estimate">
-        Estimated Guide: Switchboard &amp; RCD Safety Upgrade — $680 – $1,150
-      </div>
-
-      <a class="btn btn-full btn-dark" href="tel:0400000000">CALL FOR INSTANT BOOKING</a>
-      <a class="btn btn-full btn-white" href="mailto:quotes@sparklinevic.example?subject=Instant%20Quote%20Request">EMAIL QUOTE SUMMARY</a>
     </section>
 
     <!-- Reviews Carousel (4 examples) -->
@@ -701,7 +776,7 @@
         <article class="review-card">
           <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
           <p class="review-quote">
-            "Checked our postcode online, got a fast guide quote, and had interconnected smoke alarms fitted before our lease renewal."
+            "Checked our postcode online, messaged on WhatsApp, and had interconnected smoke alarms fitted before our lease renewal."
           </p>
           <div class="review-author">Priya K. — Moonee Ponds, 3039</div>
         </article>
@@ -731,12 +806,12 @@
       </div>
     </section>
 
-    <!-- FAQ Under Reviews -->
+    <!-- FAQ Section Under Reviews (Mainly Dark + White Text) -->
     <section class="faq-box" aria-label="Frequently asked questions">
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
         <details open>
-          <summary>Are the instant quote prices final?</summary>
+          <summary>Are the listed service prices final?</summary>
           <p>
             They are transparent guide ranges for standard residential jobs. Final fixed pricing is confirmed once your circuit details or photos are checked.
           </p>
@@ -750,7 +825,7 @@
         <details>
           <summary>How do I claim the SPARK75VIC discount?</summary>
           <p>
-            Copy the code in the discount section above and mention it when you call or email to book a safety + smoke alarm bundle.
+            Copy the code in the discount section above and include it in your WhatsApp message when booking a safety + smoke alarm bundle.
           </p>
         </details>
         <details>
@@ -787,8 +862,6 @@
       result.textContent = sameDay
         ? "Covered: Same-day local tradie coverage active in " + value + "."
         : "Covered: Standard local tradie coverage active in " + value + ".";
-      document.getElementById("quoteSuburb").value = value;
-      updateQuote();
     }
 
     function copyCode() {
@@ -801,18 +874,6 @@
       setTimeout(() => {
         btn.textContent = "Copy Code";
       }, 1800);
-    }
-
-    function updateQuote() {
-      const select = document.getElementById("serviceSelect");
-      const option = select.options[select.selectedIndex];
-      const name = option.getAttribute("data-name");
-      const price = select.value;
-      const suburb = document.getElementById("quoteSuburb").value.trim();
-      const estimate = document.getElementById("quoteEstimate");
-      estimate.textContent = suburb
-        ? "Estimated Guide: " + name + " (" + price + ") — " + suburb
-        : "Estimated Guide: " + name + " — " + price;
     }
 
     function goToSlide(index) {
