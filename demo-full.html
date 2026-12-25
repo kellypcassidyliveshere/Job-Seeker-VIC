@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/jsv.logo.transparent.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/jsv.logo.transparent.png" />
+  <link rel="apple-touch-icon" href="/jsv.logo.transparent.png" />
+  <title>Live Demo: Full Launchpad — SparkLine VIC</title>
+
+  <style>
+    :root {
+      --dark-teal: #0b332d;
+      --teal: #008c7a;
+      --teal-soft: #9fdad3;
+      --cream: #f7f2e7;
+      --yellow: #ffd94a;
+      --gold: #e5b84b;
+      --gold-bright: #f5d27a;
+      --pink: #e6267d;
+      --ink: #0f2521;
+      --muted: #4b5e5a;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.48;
+    }
+
+    /* Sticky Demo Top Bar */
+    .demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #0d1117;
+      color: var(--white);
+      padding: 12px 18px;
+      border-bottom: 3px solid var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .demo-label strong {
+      display: block;
+      color: var(--yellow);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .demo-label span {
+      display: block;
+      color: #d7dde6;
+      font-size: 0.85rem;
+    }
+
+    .demo-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .demo-pill {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      padding: 4px 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* Brand Bar */
+    .brand-bar {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--white);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-bar .brand-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--dark-teal);
+    }
+
+    .brand-bar .brand-name span {
+      color: var(--pink);
+    }
+
+    .brand-bar .demo-tag {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--dark-teal);
+      background: var(--yellow);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--dark-teal);
+      color: var(--white);
+      padding: 30px 20px 34px;
+    }
+
+    .hero .eyebrow {
+      color: var(--yellow);
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.05rem, 7vw, 2.85rem);
+      line-height: 1.08;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--pink);
+    }
+
+    .hero .lead {
+      font-size: 1.02rem;
+      color: #dce9e6;
+      margin-bottom: 24px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 22px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-pink {
+      background: var(--pink);
+      color: var(--white);
+    }
+
+    .btn-outline-white {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+    }
+
+    .btn-dark {
+      background: var(--dark-teal);
+      color: var(--white);
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--dark-teal);
+      border: 2px solid var(--dark-teal);
+    }
+
+    /* Image Section Below Hero */
+    .photo-section {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--cream);
+    }
+
+    .photo-section img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    /* Main Content */
+    .content {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Suburb Search */
+    .suburb-box {
+      background: var(--dark-teal);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(11, 51, 45, 0.22);
+    }
+
+    .suburb-box h2 {
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .suburb-box p {
+      color: #d6e8e4;
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .search-row input[type="text"] {
+      flex: 1 1 190px;
+      min-width: 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--white);
+      background: var(--white);
+      font-size: 1rem;
+      color: var(--dark-teal);
+    }
+
+    .search-row button {
+      flex: 0 0 auto;
+      background: var(--yellow);
+      color: var(--dark-teal);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .check-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.94rem;
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--white);
+      cursor: pointer;
+    }
+
+    .suburb-result {
+      color: var(--yellow);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* Discount Section Under Suburb Search */
+    .discount-box {
+      background: linear-gradient(135deg, #101826 0%, #0b332d 100%);
+      color: var(--white);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    }
+
+    .discount-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--dark-teal);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .discount-box h2 {
+      font-size: 1.45rem;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+
+    .discount-box p {
+      color: #e4ecea;
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px dashed var(--gold-bright);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .code-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--yellow);
+    }
+
+    .copy-btn {
+      background: var(--yellow);
+      color: var(--dark-teal);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    /* Instant Quote Section */
+    .quote-card {
+      background: #fcef87;
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+    }
+
+    .quote-card h2 {
+      color: var(--dark-teal);
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .quote-card p {
+      color: var(--ink);
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .quote-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .quote-form select,
+    .quote-form input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--dark-teal);
+      background: var(--white);
+      color: var(--dark-teal);
+      font-size: 0.98rem;
+    }
+
+    .quote-estimate {
+      background: var(--white);
+      border-left: 5px solid var(--dark-teal);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      color: var(--dark-teal);
+      font-weight: 700;
+      text-align: left;
+    }
+
+    /* Reviews Carousel (4 examples) */
+    .reviews-box {
+      background: var(--white);
+      border: 2px solid var(--teal);
+      border-radius: 20px;
+      padding: 22px 20px;
+    }
+
+    .reviews-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .reviews-header h2 {
+      font-size: 1.45rem;
+      color: var(--dark-teal);
+      font-weight: 800;
+    }
+
+    .carousel-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .carousel-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--dark-teal);
+      background: var(--dark-teal);
+      color: var(--yellow);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      gap: 14px;
+      scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .review-card {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      background: #f4f9f7;
+      border-radius: 16px;
+      padding: 18px;
+      border-left: 5px solid var(--teal);
+    }
+
+    .stars {
+      color: #d49b00;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      letter-spacing: 2px;
+    }
+
+    .review-quote {
+      color: var(--dark-teal);
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+    }
+
+    .review-author {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background: #bfd6d1;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: var(--dark-teal);
+      transform: scale(1.2);
+    }
+
+    /* FAQ Section Under Reviews */
+    .faq-box {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .faq-box h2 {
+      font-size: 1.45rem;
+      color: var(--dark-teal);
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details {
+      background: #f7f4eb;
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid #dfd7c3;
+    }
+
+    summary {
+      font-weight: 700;
+      color: var(--dark-teal);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    details p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer.demo-footer {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fffdf2;
+      border-top: 2px solid var(--yellow);
+      padding: 24px 20px 30px;
+      text-align: center;
+      color: var(--dark-teal);
+    }
+
+    footer.demo-footer .abn {
+      font-weight: 700;
+      margin: 4px 0;
+    }
+
+    .back-btn-wrap {
+      margin-top: 16px;
+    }
+
+    .back-pill {
+      display: inline-block;
+      background: var(--dark-teal);
+      color: var(--yellow);
+      border: 2px solid var(--dark-teal);
+      border-radius: 999px;
+      padding: 8px 22px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="demo-bar">
+    <div class="demo-label">
+      <strong>Live Demo: Full Launchpad</strong>
+      <span>by Job Seeker VIC</span>
+    </div>
+    <div class="demo-actions">
+      <a class="demo-pill" href="index.html">HOME</a>
+      <a class="demo-pill" href="pricingfees.html">PRICING</a>
+    </div>
+  </header>
+
+  <div class="brand-bar">
+    <div class="brand-name">SparkLine <span>VIC</span></div>
+    <div class="demo-tag">Full Launchpad Demo</div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="eyebrow">Licensed local tradies — multi-section launchpad demo</div>
+    <h1>Upfront work.<br /><span>Sorted fast.</span></h1>
+    <p class="lead">
+      Instant guide quotes, local suburb checks, discount codes, verified reviews, and clear FAQs built for tradies and service businesses.
+    </p>
+    <div class="hero-buttons">
+      <a class="btn btn-pink" href="#instant-quote">Get An Instant Quote &rarr;</a>
+      <a class="btn btn-outline-white" href="tel:0400000000">Call us now &rarr;</a>
+    </div>
+  </section>
+
+  <!-- Image Below First Section -->
+  <section class="photo-section">
+    <img src="electrician.jpg" alt="Licensed electrician inspecting a switchboard" />
+  </section>
+
+  <main class="content">
+    <!-- Suburb Search -->
+    <section class="suburb-box" aria-label="Service suburb search">
+      <h2>Check your service suburb</h2>
+      <p>Enter a suburb or postcode to check local tradie availability.</p>
+      <div class="search-row">
+        <input id="suburbInput" type="text" value="Ascot Vale, 3032" aria-label="Suburb or postcode" />
+        <button type="button" onclick="checkSuburb()">Search</button>
+      </div>
+      <label class="check-row">
+        <input id="sameDayCheck" type="checkbox" checked />
+        <span>Include same-day callout availability</span>
+      </label>
+      <div id="suburbResult" class="suburb-result">
+        Covered: Same-day local tradie coverage active in Ascot Vale, 3032.
+      </div>
+    </section>
+
+    <!-- Discount Section Under Suburb Search -->
+    <section class="discount-box" aria-label="Seasonal discount">
+      <span class="discount-badge">Local Launch Offer</span>
+      <h2>Save $75 on Safety &amp; Compliance Bundles</h2>
+      <p>
+        Book a switchboard upgrade plus smoke alarm check this month and apply the code below to your quote.
+      </p>
+      <div class="code-row">
+        <span id="promoCode" class="code-text">SPARK75VIC</span>
+        <button type="button" class="copy-btn" onclick="copyCode()">Copy Code</button>
+      </div>
+    </section>
+
+    <!-- Get An Instant Quote -->
+    <section id="instant-quote" class="quote-card" aria-label="Instant quote calculator">
+      <h2>Get An Instant Quote</h2>
+      <p>Choose your job type for an immediate guide estimate, then book by call or email.</p>
+
+      <div class="quote-form">
+        <select id="serviceSelect" aria-label="Select electrical service" onchange="updateQuote()">
+          <option value="$680 – $1,150" data-name="Switchboard & RCD Safety Upgrade">Switchboard &amp; RCD Safety Upgrade ($680 – $1,150)</option>
+          <option value="$180 – $320" data-name="LED Downlight or Powerpoint Install">LED Downlight or Powerpoint Install ($180 – $320)</option>
+          <option value="$240 – $450" data-name="Interconnected Smoke Alarm Upgrade">Interconnected Smoke Alarm Upgrade ($240 – $450)</option>
+          <option value="$950 – $1,650" data-name="Full Safety + Smoke Alarm Bundle">Full Safety + Smoke Alarm Bundle ($950 – $1,650)</option>
+        </select>
+        <input id="quoteSuburb" type="text" placeholder="Suburb or postcode (e.g. Moonee Ponds, 3039)" aria-label="Quote suburb" oninput="updateQuote()" />
+      </div>
+
+      <div id="quoteEstimate" class="quote-estimate">
+        Estimated Guide: Switchboard &amp; RCD Safety Upgrade — $680 – $1,150
+      </div>
+
+      <a class="btn btn-full btn-dark" href="tel:0400000000">CALL FOR INSTANT BOOKING</a>
+      <a class="btn btn-full btn-white" href="mailto:quotes@sparklinevic.example?subject=Instant%20Quote%20Request">EMAIL QUOTE SUMMARY</a>
+    </section>
+
+    <!-- Reviews Carousel (4 examples) -->
+    <section class="reviews-box" aria-label="Customer reviews">
+      <div class="reviews-header">
+        <h2>Recent Customer Reviews</h2>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" onclick="moveSlide(-1)" aria-label="Previous review">&lsaquo;</button>
+          <button type="button" class="carousel-btn" onclick="moveSlide(1)" aria-label="Next review">&rsaquo;</button>
+        </div>
+      </div>
+
+      <div id="reviewTrack" class="carousel-track">
+        <article class="review-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-quote">
+            "Upgraded our old ceramic fuses to RCD safety switches in one morning. Clear pricing with zero surprise add-ons."
+          </p>
+          <div class="review-author">Daniel R. — Ascot Vale, 3032</div>
+        </article>
+
+        <article class="review-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-quote">
+            "Checked our postcode online, got a fast guide quote, and had interconnected smoke alarms fitted before our lease renewal."
+          </p>
+          <div class="review-author">Priya K. — Moonee Ponds, 3039</div>
+        </article>
+
+        <article class="review-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-quote">
+            "Added four LED downlights and two double powerpoints in the home office. Tidy work and left the room spotless."
+          </p>
+          <div class="review-author">Mark T. — Essendon, 3040</div>
+        </article>
+
+        <article class="review-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-quote">
+            "Used the SPARK75VIC bundle offer for our rental property compliance check. Certificates arrived the same afternoon."
+          </p>
+          <div class="review-author">Hannah W. — Footscray, 3011</div>
+        </article>
+      </div>
+
+      <div class="carousel-dots" id="reviewDots">
+        <button type="button" class="dot active" onclick="goToSlide(0)" aria-label="Review 1"></button>
+        <button type="button" class="dot" onclick="goToSlide(1)" aria-label="Review 2"></button>
+        <button type="button" class="dot" onclick="goToSlide(2)" aria-label="Review 3"></button>
+        <button type="button" class="dot" onclick="goToSlide(3)" aria-label="Review 4"></button>
+      </div>
+    </section>
+
+    <!-- FAQ Under Reviews -->
+    <section class="faq-box" aria-label="Frequently asked questions">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Are the instant quote prices final?</summary>
+          <p>
+            They are transparent guide ranges for standard residential jobs. Final fixed pricing is confirmed once your circuit details or photos are checked.
+          </p>
+        </details>
+        <details>
+          <summary>Do you issue compliance certificates?</summary>
+          <p>
+            Yes. Every eligible electrical upgrade includes safety testing and Victorian compliance documentation.
+          </p>
+        </details>
+        <details>
+          <summary>How do I claim the SPARK75VIC discount?</summary>
+          <p>
+            Copy the code in the discount section above and mention it when you call or email to book a safety + smoke alarm bundle.
+          </p>
+        </details>
+        <details>
+          <summary>Can this full launchpad layout be customized for my trade?</summary>
+          <p>
+            Yes—Job Seeker VIC adapts the branding, pricing tiers, QR packs, and daily SOP checklists for plumbers, sparkies, builders, and hospitality venues.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="demo-footer">
+    <div><strong>SparkLine VIC Electrical</strong></div>
+    <div class="abn">ABN: 00 000 000 000</div>
+    <div>Ascot Vale, VIC</div>
+    <div class="back-btn-wrap">
+      <a class="back-pill" href="pricingfees.html">&larr; BACK TO PRICING</a>
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 0;
+    const totalSlides = 4;
+
+    function checkSuburb() {
+      const value = document.getElementById("suburbInput").value.trim();
+      const sameDay = document.getElementById("sameDayCheck").checked;
+      const result = document.getElementById("suburbResult");
+      if (!value) {
+        result.textContent = "Please enter a suburb or postcode to check coverage.";
+        return;
+      }
+      result.textContent = sameDay
+        ? "Covered: Same-day local tradie coverage active in " + value + "."
+        : "Covered: Standard local tradie coverage active in " + value + ".";
+      document.getElementById("quoteSuburb").value = value;
+      updateQuote();
+    }
+
+    function copyCode() {
+      const code = document.getElementById("promoCode").textContent;
+      const btn = document.querySelector(".copy-btn");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      btn.textContent = "Copied!";
+      setTimeout(() => {
+        btn.textContent = "Copy Code";
+      }, 1800);
+    }
+
+    function updateQuote() {
+      const select = document.getElementById("serviceSelect");
+      const option = select.options[select.selectedIndex];
+      const name = option.getAttribute("data-name");
+      const price = select.value;
+      const suburb = document.getElementById("quoteSuburb").value.trim();
+      const estimate = document.getElementById("quoteEstimate");
+      estimate.textContent = suburb
+        ? "Estimated Guide: " + name + " (" + price + ") — " + suburb
+        : "Estimated Guide: " + name + " — " + price;
+    }
+
+    function goToSlide(index) {
+      currentSlide = (index + totalSlides) % totalSlides;
+      const track = document.getElementById("reviewTrack");
+      track.scrollTo({ left: track.clientWidth * currentSlide, behavior: "smooth" });
+      const dots = document.querySelectorAll("#reviewDots .dot");
+      dots.forEach((dot, i) => dot.classList.toggle("active", i === currentSlide));
+    }
+
+    function moveSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+  </script>
+</body>
+</html>
